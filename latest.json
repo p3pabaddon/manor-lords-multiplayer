@@ -1,15 +1,15 @@
 ﻿{
-    "version":  "1.0.29",
-    "nativeVersion":  "0.8.15",
-    "traceVersion":  "v70_PostSaveSquadOwnershipFix",
+    "version":  "1.0.30",
+    "nativeVersion":  "0.8.16",
+    "traceVersion":  "v71_BldStockCrashAndDispatchFix",
     "minBaseVersion":  "1.0.8",
-    "releasedAt":  "2026-11-29T07:40:42Z",
-    "patchUrl":  "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.29.zip",
-    "patchSha256":  "198DA4F91DFCE47468589BD71910898C6E9E4E44C608B856A238BD4B78554A20",
-    "patchBytes":  1317594,
+    "releasedAt":  "2026-11-29T08:55:07Z",
+    "patchUrl":  "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.30.zip",
+    "patchSha256":  "187B1CC75D9E4CB23E0493B36680CCAF5A541DC9FA36462CA24BF070EA296922",
+    "patchBytes":  1318118,
     "fullUrl":  "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256":  "3E837048313105341726CE821515B13D04A0477160CBA0BF9095303220D1EE51",
-    "fullBytes":  50273840,
-    "releaseUrl":  "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.29",
-    "notes":  "- Military Fix: Fixed post-save Retinue, Militia \u0026 Mercenary ownership/equipment swap by syncing both FSquad::ownerPawn (+0x3A8) and FSquad::ownerPawnSetupIndex (+0x3B0) before saving and after loading, rebuilding commandedSquads, and pruning foreign cards from PlayerSquadUIOrder (coopnative v0.8.15 static /MT)\n- Save Transfer Fix: Prevented premature Retrying world save transfer watchdog during initial Host map generation\n- Added 5_UNINSTALL.bat (tools/uninstall_coop.ps1) for clean one-click uninstallation without touching single-player saves"
+    "fullSha256":  "3F4D3EF13A5092F2D2B9A7B3A885075FA13D7E4DAB783361EC268861F851F319",
+    "fullBytes":  50274556,
+    "releaseUrl":  "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.30",
+    "notes":  "- Crash Fix (coopnative v0.8.16 static /MT): Fixed Client CTD at ManorLords-Win64-Shipping.exe+0x4d1233a (AV reading 0x98) by adding AOB-verified native bldStockTaskGuard (0x4D122A0) that prunes stale empty-Tasks units from ASMBuildingMaster+0xF80 before Tasks[0].targetBuilding is read\n- Castle Sync Fix: Fixed nil global DISPATCH bug in hooks_commands.lua (forward-declared local DISPATCH) that broke delayed castle commits and caused persistent bld mismatches\n- Retinue Sync Fix: Fixed cp.x/cp.y lookup in npc_mirror.lua apply_one_retinue fallback\n- Sync Checksum Fix: Canonicalized squad hashing independent of local numeric sid/idle pacing and kept world checksum on directly-reconciled weather/drought/raid state to eliminate unhealable persistent mismatch streaks\n- Diplomacy Fix: Periodic resyncs no longer re-apply initial lobby alliances over live in-game wars"
 }

@@ -32,11 +32,11 @@
 
 ## Download
 
-- **Direct Download (v1.0.29):** [ManorLords_Multiplayer_Mod.zip](https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip) (49.2 MB)
+- **Direct Download (v1.0.30):** [ManorLords_Multiplayer_Mod.zip](https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip) (49.2 MB)
 - **One-Click Delta Updater:** Existing v1.0.8+ users can double-click `4_CHECK_AND_UPDATE.bat` to apply the ~1.2 MB delta patch automatically.
 - **Nexus Mods:** https://www.nexusmods.com/manorlords/mods/465
 
-### What's Fixed in v1.0.29
+### What's Fixed in v1.0.30
 - **Hotfix for `msvcp140` / `coopnative` Crash (`0x0000000000000000`):** Rebuilt `coopnative.dll` (`v0.8.14`) with the static `/MT` C++ runtime (and `_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR`), removing the accidental dynamic `msvcp140.dll` dependency introduced in `v1.0.27` that caused an immediate `EXCEPTION_ACCESS_VIOLATION` inside `msvcp140` on PCs with older Visual C++ Redistributables.
 
 ### Previous (v1.0.27)
