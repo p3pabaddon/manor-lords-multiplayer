@@ -1,5 +1,5 @@
-<!--
-  Manor Lords Co-op Mod — Proprietary Software — All Rights Reserved.
+﻿<!--
+  Manor Lords Co-op Mod â€” Proprietary Software â€” All Rights Reserved.
   See LICENSE in the repository root.
   Unauthorized copying, modification, redistribution, derivative works,
   reverse engineering, or AI/LLM training/extraction is strictly prohibited.
@@ -7,7 +7,7 @@
 
 # Manor Lords Co-op Mod
 
-> **PROPRIETARY SOFTWARE — ALL RIGHTS RESERVED**
+> **PROPRIETARY SOFTWARE â€” ALL RIGHTS RESERVED**
 > This repository is **source-available for inspection and personal, non-commercial gameplay only**.
 > It is **NOT open source**. Copying, modifying, redistributing, issuing unofficial updates/bug fixes, reverse engineering, or using any part of this codebase with AI/LLM tools to build, port, or reimplement competing projects is **strictly prohibited** without prior explicit written permission from the Copyright Holder.
 > See [`LICENSE`](LICENSE) for full binding legal and AI-policy terms.
@@ -19,24 +19,24 @@
 **Manor Lords Co-op** brings true multi-lord multiplayer (co-op & PvP) to *Manor Lords* (tested on build `0.8.117`). Each player commands their own independent lord, region, economy, armies, and diplomacy inside a shared live world.
 
 ### Key Features
-- **Independent Lords per Player (up to 6 players):** Every human player rules their own region, settlement, treasury, policies, and armies — alongside optional AI lords and the Baron.
+- **Independent Lords per Player (up to 6 players):** Every human player rules their own region, settlement, treasury, policies, and armies â€” alongside optional AI lords and the Baron.
 - **Full World & Construction Sync:** Point buildings, burgage plots, fields, pastures, marketplaces, castle/manor walls & gates, roads with native pathfinding, wooden bridges, upgrades, and live construction progress.
 - **Host-Authoritative Army, Mercenary & Combat Sync:** Synchronized militia, retinue customization, mercenary hiring/movement, squad formations/stances/skills/camps, Host-authoritative melee/ranged combat, HP, morale, routs, and casualties.
 - **Bidirectional Diplomacy & PvP:** War/peace declarations, alliances, territory claims, challenges, caravans, and raiding.
 - **Adaptive High-Speed Clock Sync (1x - 6x):** Rate matching, stall barriers, and lobby speed voting to keep peers synchronized even at high speeds.
 - **In-Game Overlay & Lobby Browser:** Steam relay / P2P & LAN lobbies, region/scenario selector, saved-game co-op support, ping markers, and map visit sync.
-- **Full 8-Language Support:** Switch live between **English, Türkçe, Русский, Deutsch, 简体中文, Français, Polski, and Čeština** directly from the Multiplayer Menu or Settings — covering the Portal UI, in-game Overlay/HUD, Main Menu button, notifications, and game language sync (with full Cyrillic, Central European & CJK font support).
+- **Full 8-Language Support:** Switch live between **English, TÃ¼rkÃ§e, Ğ ÑƒÑÑĞºĞ¸Ğ¹, Deutsch, ç®€ä½“ä¸­æ–‡, FranÃ§ais, Polski, and ÄŒeÅ¡tina** directly from the Multiplayer Menu or Settings â€” covering the Portal UI, in-game Overlay/HUD, Main Menu button, notifications, and game language sync (with full Cyrillic, Central European & CJK font support).
 - **Windows & Linux (Proton / Steam Deck) Support** in one unified release archive.
 
 ---
 
 ## Download
 
-- **Direct Download (v1.0.28):** [ManorLords_Multiplayer_Mod.zip](https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip) (49.2 MB)
+- **Direct Download (v1.0.29):** [ManorLords_Multiplayer_Mod.zip](https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip) (49.2 MB)
 - **One-Click Delta Updater:** Existing v1.0.8+ users can double-click `4_CHECK_AND_UPDATE.bat` to apply the ~1.2 MB delta patch automatically.
 - **Nexus Mods:** https://www.nexusmods.com/manorlords/mods/465
 
-### What's Fixed in v1.0.28
+### What's Fixed in v1.0.29
 - **Hotfix for `msvcp140` / `coopnative` Crash (`0x0000000000000000`):** Rebuilt `coopnative.dll` (`v0.8.14`) with the static `/MT` C++ runtime (and `_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR`), removing the accidental dynamic `msvcp140.dll` dependency introduced in `v1.0.27` that caused an immediate `EXCEPTION_ACCESS_VIOLATION` inside `msvcp140` on PCs with older Visual C++ Redistributables.
 
 ### Previous (v1.0.27)
@@ -52,7 +52,7 @@
 - **1-Click Updater Fix for Windows 8.3 `%TEMP%` Paths:** Fixed `tools/update_mod.ps1`, `deploy_coop.ps1`, and `collect_logs.ps1` failing to apply downloaded patches (appearing to "update" back to an older version) on Windows accounts whose `%TEMP%` uses 8.3 short paths (e.g., `USERNA~1`).
 
 ### Previous (v1.0.25)
-- **Army Control Loss / Unselectable Squads Fix (`coopnative v0.8.11`):** Fixed a bug where marching a Militia or Retinue squad into a teammate's region caused `ml_is_own_regional_squad()` to fall back to `currentRegion` and flip `FSquad.ownerPawn` to the other lord on both PCs — locking players out of selecting or commanding their own armies and dropping move orders. Ownership repair now strictly respects `ARegion::retinueSquadID` for Retinue and `FSquad::originRegion` / `ASMUnit::homeRegion` for Militia, paired with an extra local-owner guard in `npc_mirror.lua`.
+- **Army Control Loss / Unselectable Squads Fix (`coopnative v0.8.11`):** Fixed a bug where marching a Militia or Retinue squad into a teammate's region caused `ml_is_own_regional_squad()` to fall back to `currentRegion` and flip `FSquad.ownerPawn` to the other lord on both PCs â€” locking players out of selecting or commanding their own armies and dropping move orders. Ownership repair now strictly respects `ARegion::retinueSquadID` for Retinue and `FSquad::originRegion` / `ASMUnit::homeRegion` for Militia, paired with an extra local-owner guard in `npc_mirror.lua`.
 - **Infinite Bandit Camp / Infinite Treasury & Non-Fighting Phantom Bandits Fix:** Fixed Clients looting a Bandit Camp with Retinue/Mercenaries failing to notify the Host (`has_living_squad_near` previously checked `assignedSquadID` which is `0` for Retinue/Mercs and hardcoded `owner == 5`), which caused Client `world.state` to repeatedly respawn the same camp + 18 Host-nonexistent phantom bandits every ~100s that followed armies without fighting and allowed infinite treasury looting. Clients now track and suppress cleared camps immediately via `world_events.tick()` + `world.campCleared` reminders until Host demolishes the camp, and Host accepts `campCleared` using live `squadID` and real `isBandit` pawn checks.
 - **Bandit Hostility Protection:** Blocked remote diplomacy sync (`apply_remote_enemies`, `declarePeace`, `setRelation`) from ever making peace with Bandit pawns (`isBandit == true`), and enabled periodic bandit hostility alignment on both Host and Client.
 
@@ -65,18 +65,18 @@
 - **Windows 11 Smart App Control / Overlay Block Resilience:** Fixed `coop_daemon.mjs` crashing with an unhandled `spawn` error when Windows 11 Smart App Control or antivirus blocks unsigned `CoopOverlay.exe` (or `SteamBridge.exe`). The daemon now catches policy-block errors cleanly and **automatically falls back to a Microsoft-signed Edge (`--app`) / system browser portal window** without repeating Windows Security popups.
 
 ### Previous (v1.0.22)
-- **Saved-Game Reload Wrong Region / Settlement Fix:** Fixed an issue where loading an existing multi-human co-op save left the Host controlling another human lord's camera, HUD, and settlement (UE5 hands `PlayerController`/`engine.playerRef` to the last spawned human pawn when loading an all-human save). The Host setup path now always rebinds `PlayerController`, `SetViewTargetWithBlend`, `engine.playerRef`, HUD, and selected region back to the Host's own lord pawn (`slot 0` or saved slot) — even when launching solo before teammates join — and cleanly silences other human pawns.
+- **Saved-Game Reload Wrong Region / Settlement Fix:** Fixed an issue where loading an existing multi-human co-op save left the Host controlling another human lord's camera, HUD, and settlement (UE5 hands `PlayerController`/`engine.playerRef` to the last spawned human pawn when loading an all-human save). The Host setup path now always rebinds `PlayerController`, `SetViewTargetWithBlend`, `engine.playerRef`, HUD, and selected region back to the Host's own lord pawn (`slot 0` or saved slot) â€” even when launching solo before teammates join â€” and cleanly silences other human pawns.
 - **Saved-Game Lobby Auto-Region Selection & Sidecar Auto-Heal:** Fixed `.coop.json` save metadata overwriting `profile.spawnRegionId` with UE5's internal short tag instead of the map catalog region ID (which caused the Saved Game wizard to silently reset your region to the first region on the map). Both daemon and UI now store and resolve canonical map region IDs alongside raw UE5 tags, **auto-heal existing `.coop.json` saves on read without re-saving**, resolve local sidecars for Steam Cloud `.sav` files, preserve absent teammates across manual saves, rebuild player save-locks when switching saves inside an active lobby, and accurately render reserved teammate pins on the map.
 - **AI Town Hijack Guard on Saved Games:** Fixed `pick_saved_lord_candidate` falling back to a settled AI opponent's pawn/region/buildings when `.coop.json` metadata was missing; returning players now match unclaimed human slots by name or normalized region first, and unmatched/new players cleanly spawn a fresh lord in an open region instead of taking over an AI lord's town.
 
 ### Previous (v1.0.21)
-- **Simultaneous Host + Client Corpse-Burial Crash Fix (`coopnative v0.8.10`):** Added an AOB-verified native guard (`saveUnitsGuard` at `0x4B1F370`) that sanitizes dangling/destroyed corpse `AActor*` references (`ASMUnit + 0xCE0` and all sibling actor/task slots) right before `requestSaveFile` serializes units — preventing the simultaneous Host + Client desktop crash (`EXCEPTION_ACCESS_VIOLATION` at `+0x4B20103`) triggered when villagers finish burying battle corpses right before an autosave or SaveSync.
-- **Client 24-Man Retinue Rally & Command Fix (`coopnative v0.8.10`):** Extended native + Lua squad ownership repair, foreign-squad protection, and disband sync to cover **both Militia (`1`) and Retinue (`3`)** using `originRegion`, `currentRegion`, and `ARegion::retinueSquadID (+0x508)` across **all human lords** on both Host and Client — fixing Clients being unable to assemble or move their Manor Retinue after loading a co-op save.
+- **Simultaneous Host + Client Corpse-Burial Crash Fix (`coopnative v0.8.10`):** Added an AOB-verified native guard (`saveUnitsGuard` at `0x4B1F370`) that sanitizes dangling/destroyed corpse `AActor*` references (`ASMUnit + 0xCE0` and all sibling actor/task slots) right before `requestSaveFile` serializes units â€” preventing the simultaneous Host + Client desktop crash (`EXCEPTION_ACCESS_VIOLATION` at `+0x4B20103`) triggered when villagers finish burying battle corpses right before an autosave or SaveSync.
+- **Client 24-Man Retinue Rally & Command Fix (`coopnative v0.8.10`):** Extended native + Lua squad ownership repair, foreign-squad protection, and disband sync to cover **both Militia (`1`) and Retinue (`3`)** using `originRegion`, `currentRegion`, and `ARegion::retinueSquadID (+0x508)` across **all human lords** on both Host and Client â€” fixing Clients being unable to assemble or move their Manor Retinue after loading a co-op save.
 
 ### Previous (v1.0.20)
 - **Multiplayer Button & F10 Portal Reliability Fix:** `1_INSTALL.bat` and `4_CHECK_AND_UPDATE.bat` now deploy a **self-contained runtime** (`daemon/`, `ui/`, `bin/`, `runtime/node.exe`) directly inside `ue4ss\Mods\ManorLordsCoop\`, so launching from Steam uses pure-ASCII relative paths and **never breaks** if you move, rename, or delete your downloaded ZIP folder or extract to Turkish/Russian/non-ASCII folders on `D:\` / `E:\` drives. Also fixed a Node.js v24 `realpathSync` bug that caused `coop_daemon.mjs` to exit silently on symlink/OneDrive/junction paths, cleared stale `shuttingDown` flags before spawning `CoopOverlay.exe`, and added a clear Windows popup alert if the portal ever fails to start.
 - **Client Militia Disband Sync & Post-F5 Fix (`coopnative v0.8.9`):** Fixed Client Militia disbands not syncing to Host and getting blocked after a Host F5 resync. `coopnative v0.8.9` now repairs Militia ownership using `FSquad::originRegion (+0x1F8)` (not just `currentRegion`), captures native C++ UI disband calls (`SetSkillActive -> RequestDisbandSquad`) directly into `coop_disband_poll()`, adds a Lua `unitCount -> 0` fallback, and allows Host to accept disbands for Client-owned Militia regions.
-- **Host 3×3 Rain Sheet / Sky Cutout Fix (`coopnative v0.8.9`):** Added an AOB-verified native guard (`cameraClearanceGuard` at `0x4B747C0`) blocking silenced secondary human pawns from overwriting Host's global `buildingMPC["camera_clearance"]` every frame, paired with an outside-Paper-Map `playerRef` guard.
+- **Host 3Ã—3 Rain Sheet / Sky Cutout Fix (`coopnative v0.8.9`):** Added an AOB-verified native guard (`cameraClearanceGuard` at `0x4B747C0`) blocking silenced secondary human pawns from overwriting Host's global `buildingMPC["camera_clearance"]` every frame, paired with an outside-Paper-Map `playerRef` guard.
 - **Client Burgage Homes Disappearing on Server Sync Fix:** Fixed residential plot projection aborting on a single SEH-faulting `slicingAngle` and discarding valid outer Burgage polygons when sub-plot replay returned `0/N`.
 - **Client Combat-Tick Stability Fix:** Forward-declared `read_lua_combat` in `npc_mirror.lua`, eliminating silent nil-global errors during active combat ticks.
 
@@ -129,8 +129,8 @@
 ### Previous (v1.0.10)
 - **Foreign Trader CTD Fix (`coopnative v0.8.1`):** Fixed a vanilla Manor Lords `0.8.117` (`26185246`) null-pointer crash at `ManorLords-Win64-Shipping+0x4E01B0C` (`reading 0x648` in `ASMUnit::transferGood` when a foreign trader buys goods) with a signature-verified runtime guard, alongside the `APawnCPP::extractSmoothSide` guard, dynamic UE5 reflection offset sync, and an in-process C++ Steamworks P2P bridge.
 - **Persistent Desync & Pull-Loop Fixes (`bld`, `econ`, `combat`, `squad`):**
-  - `SC.hash_bld` now skips auto-spawned / non-placeable types (market stalls `91–93`, tents, carts, rubble, bridges, army camps, AI plots) and matches `bld_sync` ownership rules.
-  - `SC.hash_econ` skips unsyncable livestock (`STORAGE_ANIMALS`), aligns on game day (`±0.08d`), and `delta.apply` uses tolerance `1` on surgical pulls while `correct_stock` prioritizes storages with actual free capacity and distributes across up to 24 buildings.
+  - `SC.hash_bld` now skips auto-spawned / non-placeable types (market stalls `91â€“93`, tents, carts, rubble, bridges, army camps, AI plots) and matches `bld_sync` ownership rules.
+  - `SC.hash_econ` skips unsyncable livestock (`STORAGE_ANIMALS`), aligns on game day (`Â±0.08d`), and `delta.apply` uses tolerance `1` on surgical pulls while `correct_stock` prioritizes storages with actual free capacity and distributes across up to 24 buildings.
   - Fixed `SC.hash_combat` hashing `"idle"` into `c301cf93` (bypassing the idle guard), blocked main-menu hash comparisons, and stopped idle bandit camp squads (`lord=5`) from triggering grid-boundary pulls and repeated move orders when already at target.
 - **Security Hardening:** Strictly sanitized peer-supplied save slot names & enforced `SaveGames` directory containment in `coop_daemon.mjs`, `coat_renderer.mjs`, and `world_data.mjs`; restricted host `SAVE_SYNC_RETRY` to active co-op sync slots only; capped incoming save transfer buffers & chunk bounds; and added `Host`, `Origin`, `Sec-Fetch-Site`, and `Content-Type: application/json` CSRF protections to the local UI server.
 
@@ -143,16 +143,16 @@
 
 ## Quick Installation
 
-> **Important — Manual Install Only (Do NOT use Vortex):**
+> **Important â€” Manual Install Only (Do NOT use Vortex):**
 > - **Do NOT install via Vortex.** Vortex treats the bundled `UE4SS v4.0.0` as a standalone MLUE4SS replacement and skips the installer.
-> - **If you previously installed `MLUE4SS` (v3.0.1) or other UE4SS/PAK mods via Vortex, disable/remove them in Vortex first** — older `UE4SS v3.0.1` and outdated third-party mods crash Manor Lords `0.8.117` when starting a match.
+> - **If you previously installed `MLUE4SS` (v3.0.1) or other UE4SS/PAK mods via Vortex, disable/remove them in Vortex first** â€” older `UE4SS v3.0.1` and outdated third-party mods crash Manor Lords `0.8.117` when starting a match.
 > - Running `1_INSTALL.bat` automatically backs up conflicting legacy UE4SS files (`_ue4ss_vortex_backup\`), installs the required **UE4SS v4.0.0 (UE 5.5)**, and warns if other third-party mods remain installed.
 > - **Requires latest Steam build `0.8.117`.**
 
 ### Windows
 1. Download the official release archive from the **official GitHub** or **official Nexus Mods** page (**Manual Download**).
 2. Extract the **entire** archive to an ASCII-only folder (e.g., `C:\ManorLordsCoop\`).
-3. Double-click **`1_INSTALL.bat`** (one-time setup — automatically detects Manor Lords, replaces any older Vortex UE4SS v3.0.1 with bundled UE4SS v4.0.0, and deploys the Co-op mod).
+3. Double-click **`1_INSTALL.bat`** (one-time setup â€” automatically detects Manor Lords, replaces any older Vortex UE4SS v3.0.1 with bundled UE4SS v4.0.0, and deploys the Co-op mod).
 4. Start the game via **`2_LAUNCH_GAME.bat`** (or directly through Steam after installation).
 
 ### Linux / Steam Deck (Proton)
@@ -191,7 +191,7 @@ If you encounter a desync or crash during a match:
 
 - **All Rights Reserved:** Copyright (c) 2026 Manor Lords Co-op Author. No open-source license is granted.
 - **Official Distribution Only:** Only the Copyright Holder is authorized to distribute, update, patch, or publish bug fixes for this mod. Unofficial forks, re-uploads, repacks, or third-party patches are strictly prohibited without prior explicit written permission from the Copyright Holder.
-- **No AI / LLM Extraction or Training:** All Text and Data Mining (TDM) and AI/LLM ingestion, training, extraction, refactoring, or reimplementation rights are expressly reserved under **EU Directive 2019/790 Article 4(3)** and **17 U.S.C. § 106**.
-- **Copyright Management Information (CMI):** Removing [`LICENSE`](LICENSE) or per-file copyright headers violates **17 U.S.C. § 1202 (DMCA)**.
+- **No AI / LLM Extraction or Training:** All Text and Data Mining (TDM) and AI/LLM ingestion, training, extraction, refactoring, or reimplementation rights are expressly reserved under **EU Directive 2019/790 Article 4(3)** and **17 U.S.C. Â§ 106**.
+- **Copyright Management Information (CMI):** Removing [`LICENSE`](LICENSE) or per-file copyright headers violates **17 U.S.C. Â§ 1202 (DMCA)**.
 - **Third-Party Attribution:** MIT-licensed portions and third-party dependencies are documented in [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md).
 - **Disclaimer:** Unofficial fan modification. Not affiliated with Slavic Magic or Hooded Horse.
