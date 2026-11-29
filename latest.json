@@ -1,15 +1,15 @@
 ﻿{
-    "version":  "1.0.30",
+    "version":  "1.0.31",
     "nativeVersion":  "0.8.16",
-    "traceVersion":  "v71_BldStockCrashAndDispatchFix",
+    "traceVersion":  "v72_CleanOverlayAndBridge",
     "minBaseVersion":  "1.0.8",
-    "releasedAt":  "2026-11-29T08:55:07Z",
-    "patchUrl":  "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.30.zip",
-    "patchSha256":  "187B1CC75D9E4CB23E0493B36680CCAF5A541DC9FA36462CA24BF070EA296922",
-    "patchBytes":  1318118,
+    "releasedAt":  "2026-11-29T15:27:20Z",
+    "patchUrl":  "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.31.zip",
+    "patchSha256":  "CBDD53BBB298C757FD365314DAD817272FDBBFD18123AC888E651464277636FD",
+    "patchBytes":  1225091,
     "fullUrl":  "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256":  "3F4D3EF13A5092F2D2B9A7B3A885075FA13D7E4DAB783361EC268861F851F319",
-    "fullBytes":  50274556,
-    "releaseUrl":  "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.30",
-    "notes":  "- Crash Fix (coopnative v0.8.16 static /MT): Fixed Client CTD at ManorLords-Win64-Shipping.exe+0x4d1233a (AV reading 0x98) by adding AOB-verified native bldStockTaskGuard (0x4D122A0) that prunes stale empty-Tasks units from ASMBuildingMaster+0xF80 before Tasks[0].targetBuilding is read\n- Castle Sync Fix: Fixed nil global DISPATCH bug in hooks_commands.lua (forward-declared local DISPATCH) that broke delayed castle commits and caused persistent bld mismatches\n- Retinue Sync Fix: Fixed cp.x/cp.y lookup in npc_mirror.lua apply_one_retinue fallback\n- Sync Checksum Fix: Canonicalized squad hashing independent of local numeric sid/idle pacing and kept world checksum on directly-reconciled weather/drought/raid state to eliminate unhealable persistent mismatch streaks\n- Diplomacy Fix: Periodic resyncs no longer re-apply initial lobby alliances over live in-game wars"
+    "fullSha256":  "B9BC0E7B0AE6CBF525F97EF27C96C5FBDB69ADB541D34FB1EC1FC99F6D72A836",
+    "fullBytes":  50181266,
+    "releaseUrl":  "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.31",
+    "notes":  "- Antivirus / False-Positive Fix: Rebuilt SteamBridge.exe as a clean native C++ (/MT) binary and rebuilt CoopOverlay.exe with clean hotkey handling \u0026 full PE VersionInfo metadata (eliminates BitDefender/MSILHeracles false positives)\n- Includes all v1.0.30 fixes (client CTD +0x4d1233a bldStockTaskGuard, DISPATCH nil castle commit fix, retinue cp.x/y fix, squad/world checksum improvements, and live war preservation across resyncs) + v1.0.29 post-save military ownership fixes \u0026 5_UNINSTALL.bat"
 }
