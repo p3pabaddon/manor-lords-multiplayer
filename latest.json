@@ -1,15 +1,15 @@
 ﻿{
-    "version":  "1.0.31",
+    "version":  "1.0.32",
     "nativeVersion":  "0.8.16",
-    "traceVersion":  "v72_CleanBinariesAndArmyUIFix",
+    "traceVersion":  "v73_CampClearedRejoinAndOxFix",
     "minBaseVersion":  "1.0.8",
-    "releasedAt":  "2026-11-29T16:19:42Z",
-    "patchUrl":  "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.31.zip",
-    "patchSha256":  "8BB05B82D06C13D7F4313FAEF5E3A270DBE8446B1FD5F3BFA98D699D441E5C9C",
-    "patchBytes":  1227407,
+    "releasedAt":  "2026-12-01T08:12:53Z",
+    "patchUrl":  "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.32.zip",
+    "patchSha256":  "9592BB82510CCA0E09C780D518202CEA9FBE0E550EB40756A76067D5EBEF9A8A",
+    "patchBytes":  6533821,
     "fullUrl":  "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256":  "53A179DC8ED4F414B6487E88BFAA475A0DF7A96C61DB88304DB237736AB660FC",
-    "fullBytes":  50183390,
-    "releaseUrl":  "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.31",
-    "notes":  "- Antivirus / False-Positive Fix: Rebuilt SteamBridge.exe as a clean native C++ (/MT) binary and rebuilt CoopOverlay.exe with clean hotkey handling \u0026 full PE VersionInfo metadata (eliminates BitDefender/MSILHeracles false positives)\n- Includes all v1.0.30 fixes (client CTD +0x4d1233a bldStockTaskGuard, DISPATCH nil castle commit fix, retinue cp.x/y fix, squad/world checksum improvements, and live war preservation across resyncs) + v1.0.29 post-save military ownership fixes \u0026 5_UNINSTALL.bat\n- Army UI Fix: addMilitiaSquad now repairs FSquad.ownerPawnSetupIndex immediately and rebuilds PlayerSquadUIOrder (Retinue, Militia, Mercenaries order) so new militia squads show on the correct player\u0027s army bar"
+    "fullSha256":  "74C9D8287B4BB73B172011ACB7EF804D27262C540046EBCCC988357F5F7914C7",
+    "fullBytes":  50183632,
+    "releaseUrl":  "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.32",
+    "notes":  "- Bandit Camp Clear Sync Fix: Added missing world.campCleared handler in host DISPATCH.world so bandit camps cleared by clients no longer stay alive on the host and respawn on every resync\n- Rejoin Without Restart Fix: Reset fast-sync sequence tracking (_fastSyncLastSeq) on return to server browser, peer disconnect, and new host join so rejoining a new lobby without restarting the game no longer drops all unreliable NPC/sync-hash traffic\n- Client Ox / Villager Freeze Guard: Prevented client two-way puppet mode from locking non-combat units whose owner temporarily resolves to nil (eliminates frozen oxen when host/client owner resolution diverges)\n- Includes v1.0.31 clean PE-metadata binaries (CoopOverlay.exe \u0026 SteamBridge.exe) and immediate Army UI / PlayerSquadUIOrder fix"
 }
