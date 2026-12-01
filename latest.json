@@ -1,15 +1,15 @@
 {
-    "version": "1.0.34",
-    "nativeVersion": "0.8.17",
-    "traceVersion": "v75_FieldPlowingCropSyncFix",
+    "version": "1.0.35",
+    "nativeVersion": "0.8.18",
+    "traceVersion": "v76_WorldEpochAndLivestockGuideFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-01T18:34:51Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.34.zip",
-    "patchSha256": "C883BA9D00ECDF8F04BD7348DEC060BA1FF1E585532E46BBBBE2FC78B26C6C5D",
-    "patchBytes": 1230595,
+    "releasedAt": "2026-12-01T19:22:53Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.35.zip",
+    "patchSha256": "E2876C0E7ADF7A6108468D4C6CC36539C9B16823A79E1115BF69342D83E851A8",
+    "patchBytes": 1235750,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "D2EFAAFC6F5397539C0F9FCAB900F92D48EFBBE86922F07125AD9816C358BB77",
-    "fullBytes": 51508405,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.34",
-    "notes": "- Guest Field Plowing, Sowing, Growth & Harvest Sync Fix (coopnative v0.8.17): Whitelisted ASMUnit::tickOxPlowing furrow stepper (clearTasks + setTask nextPlant) in native puppet guards so Guest oxen continuously plow furrows on Host instead of stalling after a single speck\n- Authoritative Field & Burgage Garden Plants Sync: Added compact RLE native plants[] sync (coop_field_read / coop_field_write) inside bld.state for all farm fields and burgage vegetable/orchard plots, repainting RT_plowing in one GPU batch via drawPlowBatch, updating crop meshes via updatePlantISMs, and refreshing field caches/UI via UpdateFieldCache\n- Resync Field Persistence Fix: Host now holds Guest's exact plowed, sown, grown, and harvested field state before any save-sync, so Guest fields never revert back to unplowed specks after a resync"
+    "fullSha256": "ECEBC4BB30DF63E82BD60CFB132977ED2583391FE72D93EA46B3F70EC2BFA8C9",
+    "fullBytes": 51513579,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.35",
+    "notes": "- Cross-World & Save-Load Isolation (worldEpoch + WorldGate): Stamped every world command and synced save with a unique worldEpoch and gated both Lua and Daemon TX/RX so stale packets from a previous match or pre-reload world can never contaminate a newly created or freshly loaded save\n- No-Restart New Game Fix: After host_left or joining a brand-new lobby from inside an old match without restarting, Client now stays fully gated until Host's synced save for the new session finishes loading — old-world buildings/deltas can no longer bake into the new match\n- Host In-Game Load Auto-Resync: When Host loads an older save from the in-game Load menu mid-session, Host immediately detects the world change, bumps worldEpoch, blocks Client's newer state, pauses the loaded save, and automatically triggers a full world resync so every player lands cleanly on the loaded save\n- Client Livestock / Ox Delivery & Guide Sync Fix (coopnative v0.8.18): Fixed ordered oxen/horses/mules wandering off unguided on every load — stopped mis-assigning unassigned map-edge livestock to Host's border region (now checks owning Region before currentRegion), excluded merchant-escorted livestock from puppeting/streaming in Lua and native SetTaskDetour/ClearDetour until Stable delivery, prevented Follow(41) from degrading to GoToLocation when targetUnit is unresolved, and natively linked villager->guide via coop_set_guide"
 }
