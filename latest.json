@@ -1,15 +1,15 @@
 {
-    "version": "1.0.36",
-    "nativeVersion": "0.8.19",
-    "traceVersion": "v77_CastleBridgeAndExecTaskFix",
+    "version": "1.0.37",
+    "nativeVersion": "0.8.20",
+    "traceVersion": "v78_CombatAndFoodSyncFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-01T20:19:07Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.36.zip",
-    "patchSha256": "A5AD11DE0DE895DC4E68EE9AF9F23795C013D0A7761C467163771210CBD0AD9A",
-    "patchBytes": 1237077,
+    "releasedAt": "2026-12-01T21:06:36Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.37.zip",
+    "patchSha256": "F147CA57410C18E49592BE25975A27851E6E307A99241CA37B790171EEAE9F74",
+    "patchBytes": 1242056,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "9471F13E98E88CA9C0158CA472BD9F232CF31B3484BE7E54A45B5968DC3DBF52",
-    "fullBytes": 51515039,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.36",
-    "notes": "- Castle Walls & Planner Disappearing Fix (coopnative v0.8.19 + Lua): Fixed sanitize_castle_planner_arrays stripping newly placed vanilla castle walls (whose RootComponent defaults to (0,0,0) in APawnCPP::commitRoad) out of planner->blueprints during refresh/commit, raised castle bounds cap to 800m, and stopped bld_sync from ever auto-demolishing castle modules or running convertBlueprintsToBuildings on remote castles\n- Castle Wall Edits, Single-Mesh Rendering & Tower Clipping Fix: Fixed UE4SS ARoad blueprint classification so Reverse Wall, Platform Level, Upgrade Blueprint, and Destroy Blueprint edits now resolve the exact wall by spline endpoints instead of misfiring; added native ARoad::cleanSplineMeshes (0x4CAB2D0) + single-pass spawnRoadMeshes with planner search enabled (road+0x2B0=1) to eliminate stacked duplicate wall meshes and restore proper wall-to-tower/gatehouse clipping\n- River Bridge Sync Fix (coopnative v0.8.19): Removed the crashing nullptr dereference in roadBridgeScan and wrong road-crossing gate in prepare_road_bridges_one so roadBridgeBuild now reliably generates river bridges (bType=115) on both Host and Client\n- Client Crash Fix (+0x4DF9C66 in ASMUnit::executeTask): Added an AOB-verified native guard on ASMUnit::executeTask (0x4DF9940) that catches null/pending-kill task building pointers (task->bld2 at +0xA0) after demolitions such as Manor removal instead of crashing to desktop"
+    "fullSha256": "41285A51274BC5D5DD2D60EFA7D2C15EEBF07951DEC84003A24C951C7D3EEC63",
+    "fullBytes": 51520032,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.37",
+    "notes": "- Multi-Player Army & Bandit Combat Sync Overhaul (coopnative v0.8.20 + Lua): Fixed 3+ player combat unit/squad resolution across hits, actions, positions, stats, and living-set reconciliation so Host, fighting Guests, and spectating Guests all see identical soldier positions, attacks, and deaths\n- Smooth Melee Position Glide & Bandit Sync Fixes (coopnative v0.8.20 + Lua): Added smooth C++ melee glide for standing/dueling fighters (closing the 11m melee dead zone), fixed bandit mixed-weapon squad binding (18/18 bandits bind cleanly), stopped unstick from interrupting bandits or live proximity melee clashes, and bounded squad-ahead checks so stationary bandit squads on Host never drift away on Clients\n- Guest Food & Resource Loss on World Sync Fix: Added a 2-stage pre-save Client Economy Flush Barrier before Host saves coop_sync.sav so Guests push their latest food/stock/wealth state before reloading, fixed Granary/Storehouse routing (using native GetStorageLimit + early-game camp fallback + stale cache retry) so food credits never drop with candidates=0, synced regional food/fuel supplies, and filtered un-storable non-stock goods (corpses/felled logs) out of econ checksums to eliminate false sync.pull storms"
 }
