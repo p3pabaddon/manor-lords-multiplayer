@@ -1,15 +1,15 @@
 {
-    "version":  "1.0.33",
-    "nativeVersion":  "0.8.16",
-    "traceVersion":  "v74_CombatSquadResyncPlotP2PFix",
-    "minBaseVersion":  "1.0.8",
-    "releasedAt":  "2026-12-01T08:42:23Z",
-    "patchUrl":  "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.33.zip",
-    "patchSha256":  "5F1EE2F98EB1CE03C204C6D6F1974F5FFD4E135C8A5955DFAE1B340D10644EB5",
-    "patchBytes":  1229048,
-    "fullUrl":  "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256":  "D8824A32BDC7AD3BB95B3F48107E0FE92A1FA0FBB21F8E5DE6E94E6A6B928373",
-    "fullBytes":  50185031,
-    "releaseUrl":  "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.33",
-    "notes":  "- Combat \u0026 Squad Order Fix: Filtered remote squad resolution by sender ownership (and attacker exclusion for enemy targets) so colliding Client/Host soldier UIDs can no longer resolve a Client\u0027s army to an enemy Outlaws squad and drop move/attack orders (fixes 0-damage combat desyncs \u0026 teleporting enemy squads)\n- Resync Stale-State \u0026 Client Soldier Protection Fix: Host now cleanly resets world modules on resync reload, guards incoming NPC frames during OpenLevel, and re-baselines M.known/spawn_info after finish_host_reload (eliminates 300+ fake post-save spawns and 21+ M.not_host poisoning); Client census culler will never murder an unbound soldier whose exact ID is alive on Host\n- Burgage T-Plot \u0026 Field Shape Fix: Ignored rejected colliding corner clicks and synced field_capture.corners with pawn.FieldPoints.Num(), plus expanded numPlotOffset probing down to -6 so T-shaped burgage plots and fields no longer split or deform on resync\n- Steam P2P Handshake \u0026 Password Rejection Fix: Sent all HANDSHAKE_ACK rejections (wrong password, version/CRC mismatch, lobby full) and initial late-join LOBBY_STATE over Steam Lobby Chat (forceLobby) with 350ms kick delay so players immediately see the exact reason instead of hanging 14s into a P2P handshake timeout\n- Rejoin Without Restart \u0026 Bandit Camp Clear Fix: Cleared fast-sync sequence tracking across all session transitions, added missing world.campCleared host dispatch, and guarded unresolved nil-owner client oxen/villagers from puppet lock\n- One-Click Updater Hardening: BOM-free latest.json + PowerShell 5.1 string/BOM fallback in update_mod.ps1 + lean 1.2 MB delta patch"
+    "version": "1.0.34",
+    "nativeVersion": "0.8.17",
+    "traceVersion": "v75_FieldPlowingCropSyncFix",
+    "minBaseVersion": "1.0.8",
+    "releasedAt": "2026-12-01T18:34:51Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.34.zip",
+    "patchSha256": "C883BA9D00ECDF8F04BD7348DEC060BA1FF1E585532E46BBBBE2FC78B26C6C5D",
+    "patchBytes": 1230595,
+    "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
+    "fullSha256": "D2EFAAFC6F5397539C0F9FCAB900F92D48EFBBE86922F07125AD9816C358BB77",
+    "fullBytes": 51508405,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.34",
+    "notes": "- Guest Field Plowing, Sowing, Growth & Harvest Sync Fix (coopnative v0.8.17): Whitelisted ASMUnit::tickOxPlowing furrow stepper (clearTasks + setTask nextPlant) in native puppet guards so Guest oxen continuously plow furrows on Host instead of stalling after a single speck\n- Authoritative Field & Burgage Garden Plants Sync: Added compact RLE native plants[] sync (coop_field_read / coop_field_write) inside bld.state for all farm fields and burgage vegetable/orchard plots, repainting RT_plowing in one GPU batch via drawPlowBatch, updating crop meshes via updatePlantISMs, and refreshing field caches/UI via UpdateFieldCache\n- Resync Field Persistence Fix: Host now holds Guest's exact plowed, sown, grown, and harvested field state before any save-sync, so Guest fields never revert back to unplowed specks after a resync"
 }
