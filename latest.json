@@ -1,15 +1,15 @@
 {
-    "version": "1.0.35",
-    "nativeVersion": "0.8.18",
-    "traceVersion": "v76_WorldEpochAndLivestockGuideFix",
+    "version": "1.0.36",
+    "nativeVersion": "0.8.19",
+    "traceVersion": "v77_CastleBridgeAndExecTaskFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-01T19:22:53Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.35.zip",
-    "patchSha256": "E2876C0E7ADF7A6108468D4C6CC36539C9B16823A79E1115BF69342D83E851A8",
-    "patchBytes": 1235750,
+    "releasedAt": "2026-12-01T20:19:07Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.36.zip",
+    "patchSha256": "A5AD11DE0DE895DC4E68EE9AF9F23795C013D0A7761C467163771210CBD0AD9A",
+    "patchBytes": 1237077,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "ECEBC4BB30DF63E82BD60CFB132977ED2583391FE72D93EA46B3F70EC2BFA8C9",
-    "fullBytes": 51513579,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.35",
-    "notes": "- Cross-World & Save-Load Isolation (worldEpoch + WorldGate): Stamped every world command and synced save with a unique worldEpoch and gated both Lua and Daemon TX/RX so stale packets from a previous match or pre-reload world can never contaminate a newly created or freshly loaded save\n- No-Restart New Game Fix: After host_left or joining a brand-new lobby from inside an old match without restarting, Client now stays fully gated until Host's synced save for the new session finishes loading — old-world buildings/deltas can no longer bake into the new match\n- Host In-Game Load Auto-Resync: When Host loads an older save from the in-game Load menu mid-session, Host immediately detects the world change, bumps worldEpoch, blocks Client's newer state, pauses the loaded save, and automatically triggers a full world resync so every player lands cleanly on the loaded save\n- Client Livestock / Ox Delivery & Guide Sync Fix (coopnative v0.8.18): Fixed ordered oxen/horses/mules wandering off unguided on every load — stopped mis-assigning unassigned map-edge livestock to Host's border region (now checks owning Region before currentRegion), excluded merchant-escorted livestock from puppeting/streaming in Lua and native SetTaskDetour/ClearDetour until Stable delivery, prevented Follow(41) from degrading to GoToLocation when targetUnit is unresolved, and natively linked villager->guide via coop_set_guide"
+    "fullSha256": "9471F13E98E88CA9C0158CA472BD9F232CF31B3484BE7E54A45B5968DC3DBF52",
+    "fullBytes": 51515039,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.36",
+    "notes": "- Castle Walls & Planner Disappearing Fix (coopnative v0.8.19 + Lua): Fixed sanitize_castle_planner_arrays stripping newly placed vanilla castle walls (whose RootComponent defaults to (0,0,0) in APawnCPP::commitRoad) out of planner->blueprints during refresh/commit, raised castle bounds cap to 800m, and stopped bld_sync from ever auto-demolishing castle modules or running convertBlueprintsToBuildings on remote castles\n- Castle Wall Edits, Single-Mesh Rendering & Tower Clipping Fix: Fixed UE4SS ARoad blueprint classification so Reverse Wall, Platform Level, Upgrade Blueprint, and Destroy Blueprint edits now resolve the exact wall by spline endpoints instead of misfiring; added native ARoad::cleanSplineMeshes (0x4CAB2D0) + single-pass spawnRoadMeshes with planner search enabled (road+0x2B0=1) to eliminate stacked duplicate wall meshes and restore proper wall-to-tower/gatehouse clipping\n- River Bridge Sync Fix (coopnative v0.8.19): Removed the crashing nullptr dereference in roadBridgeScan and wrong road-crossing gate in prepare_road_bridges_one so roadBridgeBuild now reliably generates river bridges (bType=115) on both Host and Client\n- Client Crash Fix (+0x4DF9C66 in ASMUnit::executeTask): Added an AOB-verified native guard on ASMUnit::executeTask (0x4DF9940) that catches null/pending-kill task building pointers (task->bld2 at +0xA0) after demolitions such as Manor removal instead of crashing to desktop"
 }
