@@ -1,15 +1,15 @@
 {
-    "version": "1.0.37",
-    "nativeVersion": "0.8.20",
-    "traceVersion": "v78_CombatAndFoodSyncFix",
+    "version": "1.0.38",
+    "nativeVersion": "0.8.21",
+    "traceVersion": "v79_TreeFellingAndLivestockObstacleFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-01T21:06:36Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.37.zip",
-    "patchSha256": "F147CA57410C18E49592BE25975A27851E6E307A99241CA37B790171EEAE9F74",
-    "patchBytes": 1242056,
+    "releasedAt": "2026-12-02T18:37:23Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.38.zip",
+    "patchSha256": "D28EE2A12E55E9EEB6F9666BE8954412FD4D259E8DFA0D24F8FF6616F7757ECD",
+    "patchBytes": 1251426,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "41285A51274BC5D5DD2D60EFA7D2C15EEBF07951DEC84003A24C951C7D3EEC63",
-    "fullBytes": 51520032,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.37",
-    "notes": "- Multi-Player Army & Bandit Combat Sync Overhaul (coopnative v0.8.20 + Lua): Fixed 3+ player combat unit/squad resolution across hits, actions, positions, stats, and living-set reconciliation so Host, fighting Guests, and spectating Guests all see identical soldier positions, attacks, and deaths\n- Smooth Melee Position Glide & Bandit Sync Fixes (coopnative v0.8.20 + Lua): Added smooth C++ melee glide for standing/dueling fighters (closing the 11m melee dead zone), fixed bandit mixed-weapon squad binding (18/18 bandits bind cleanly), stopped unstick from interrupting bandits or live proximity melee clashes, and bounded squad-ahead checks so stationary bandit squads on Host never drift away on Clients\n- Guest Food & Resource Loss on World Sync Fix: Added a 2-stage pre-save Client Economy Flush Barrier before Host saves coop_sync.sav so Guests push their latest food/stock/wealth state before reloading, fixed Granary/Storehouse routing (using native GetStorageLimit + early-game camp fallback + stale cache retry) so food credits never drop with candidates=0, synced regional food/fuel supplies, and filtered un-storable non-stock goods (corpses/felled logs) out of econ checksums to eliminate false sync.pull storms"
+    "fullSha256": "CFE199E633C5DE80B6C762FA95613A494BFD742E286855CA108AAECA804CAC91",
+    "fullBytes": 51529320,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.38",
+    "notes": "- Client-Authoritative Tree Felling Sync (coopnative v0.8.21 + Lua): Hooked ARTSMultiEngineCPP::toppleTree so trees felled by Guests' Logging Camps & Woodcutters are immediately toppled on the Host and all other Guests (removing foliage, clearing obstacleMgr pathfinding obstacles, and spawning the matching fallen timber/firewood log). Fixes Clients' oxen/cows getting trapped inside reappearing trees after snaps and periodic World Sync reloads\n- Obstacle-Safe Unit Snapping & Stuck Livestock Auto-Recovery (coopnative v0.8.21 + Lua): Added ASMUnit::isObstructed obstacle deflection inside coop_snap_units so non-combat units are never snapped inside trees or buildings, plus automatic post-load obstacle scrubbing and continuous stuck-livestock recovery that gently frees any tasked ox/cow/horse/mule trapped against a tree and re-paths it cleanly\n- Instant Fallen-Log Resource Cache Refresh: Invalidated the Resource spatial index (5s guard) whenever remote tree felling spawns new fallen timber logs instead of waiting 10 minutes, eliminating thousands of stale res-ref misses on Clients and Host"
 }
