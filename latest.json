@@ -1,15 +1,15 @@
 {
-    "version": "1.0.40",
-    "nativeVersion": "0.8.22",
-    "traceVersion": "v81_CastleTowerAndCombatAuto1xFix",
+    "version": "1.0.41",
+    "nativeVersion": "0.8.23",
+    "traceVersion": "v82_RestoreFreeSpeedAndHighSpeedTroopSyncFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-03T08:51:04Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.40.zip",
-    "patchSha256": "FE5A6202FF7D96B3D0CAAFABB4E70BA0075BAFB9A2BCA47D03BB674E6A86F82C",
-    "patchBytes": 1254346,
+    "releasedAt": "2026-12-03T10:40:11Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.41.zip",
+    "patchSha256": "97A0880D9575DD1FA2D71B5C0CE8F82459D513D08DFD9AE34308413AD5F26CAF",
+    "patchBytes": 1250713,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "FD132D7684CE074D5B13440E44D5D94F4261C7C2DB9E5F0F66C8429026A10A50",
-    "fullBytes": 51532360,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.40",
-    "notes": "- Added Automatic 1x Speed During Combat (Enabled by Default): Whenever active military combat starts (melee clashes, damage hits, or military archer volleys — ignoring civilian hunting), the host automatically holds shared game speed at 1x for all players across every speed mode (including Anyone Controls / Free) so high-speed 4x-6x drift can no longer cause troops to teleport around. Pausing/resuming still works normally, and your previous speed automatically restores 10 seconds after combat ends.\n- Fixed Castle Towers & Structures Disappearing or Breaking: Reconciled castle tower/keep modules BEFORE walls during planner commits, applied tower scale (`SetActorScale3D`) on placement and manifest reconciliation, re-clipped castle walls whenever towers are placed/moved/upgraded/removed, preserved replacement actors during tower/keep upgrades, and prevented failed blueprint spawns from deleting existing built towers.\n- Fixed Stone Wall Platform Upgrades Being Clamped: Allowed `platformLevel` up to 2 on `wallType = 2` stone walls instead of clamping them back down to level 1."
+    "fullSha256": "7DC42A4E853087846E12B69C4245DBB57CA8E397CD8028170344B1379BA7B986",
+    "fullBytes": 51529073,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.41",
+    "notes": "- Removed Forced 1x Combat Speed Lock: Restored full unrestricted speed control (1x-6x) at all times so players can fight and play at whatever speed they choose without the game ever forcing 1x.\n- Fixed High-Speed (3x-6x) Troop Teleporting & Retreating Squad Loops (coopnative v0.8.23): Stopped flagging broken/retreating squads (Task 39 / isBroken / isRetreating) as active melee (`in_melee`), which previously bypassed squad movement and caused 94% of Client squad teleports (140m backward snap loops).\n- Added Squad-Level Uniform Speed Pacing (coopnative v0.8.23): Marching and retreating squads now smoothly catch up or ease down using one shared `speedFactor` across every soldier in the formation (0.68x-1.45x) with faster position streaming at 4x-6x, keeping formations locked in sync without 20m-56m `sq_shift` teleports; also smoothed melee glide steps at 6x (max 3.4m instead of 13.2m).\n- Fixed Bandit Squad Reset Spam: Replaced the hardcoded Bandit owner index (`own ~= 6`) with live `isBandit` / `BanditRecruit` checks in `unstick_client_soldiers`, eliminating thousands of spurious Bandit task resets on maps with different lord counts."
 }
