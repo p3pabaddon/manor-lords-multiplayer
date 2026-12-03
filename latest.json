@@ -1,15 +1,15 @@
 {
-    "version": "1.0.41",
-    "nativeVersion": "0.8.23",
-    "traceVersion": "v82_RestoreFreeSpeedAndHighSpeedTroopSyncFix",
+    "version": "1.0.42",
+    "nativeVersion": "0.8.24",
+    "traceVersion": "v83_GarrisonGuardWorldSyncEconAndStorageUnstickFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-03T10:40:11Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.41.zip",
-    "patchSha256": "97A0880D9575DD1FA2D71B5C0CE8F82459D513D08DFD9AE34308413AD5F26CAF",
-    "patchBytes": 1250713,
+    "releasedAt": "2026-12-03T18:05:12Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.42.zip",
+    "patchSha256": "637917A485467F33C9B7583C2E286AC25DC3AE448746226EB6373A4AD87D2E89",
+    "patchBytes": 1260796,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "7DC42A4E853087846E12B69C4245DBB57CA8E397CD8028170344B1379BA7B986",
-    "fullBytes": 51529073,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.41",
-    "notes": "- Removed Forced 1x Combat Speed Lock: Restored full unrestricted speed control (1x-6x) at all times so players can fight and play at whatever speed they choose without the game ever forcing 1x.\n- Fixed High-Speed (3x-6x) Troop Teleporting & Retreating Squad Loops (coopnative v0.8.23): Stopped flagging broken/retreating squads (Task 39 / isBroken / isRetreating) as active melee (`in_melee`), which previously bypassed squad movement and caused 94% of Client squad teleports (140m backward snap loops).\n- Added Squad-Level Uniform Speed Pacing (coopnative v0.8.23): Marching and retreating squads now smoothly catch up or ease down using one shared `speedFactor` across every soldier in the formation (0.68x-1.45x) with faster position streaming at 4x-6x, keeping formations locked in sync without 20m-56m `sq_shift` teleports; also smoothed melee glide steps at 6x (max 3.4m instead of 13.2m).\n- Fixed Bandit Squad Reset Spam: Replaced the hardcoded Bandit owner index (`own ~= 6`) with live `isBandit` / `BanditRecruit` checks in `unstick_client_soldiers`, eliminating thousands of spurious Bandit task resets on maps with different lord counts."
+    "fullSha256": "E85472B0FAFB91173DBF41CCAD3E118F147CAFA77DD4297A756CD2932D6C8152",
+    "fullBytes": 51538731,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.42",
+    "notes": "- Fixed World Sync Food & Tools Loss: Replaced the blind 350ms pre-resync settle timer with an explicit Host Lua `pre_resync_flush_applied` handshake (flushing both buildings `bld.state` and economy `delta.digest` before Host writes `coop_sync.sav`, including during mid-game late-join/reconnects!). Also fixed `delta.lua` capacity-respecting storage distribution (no longer overstuffing a single Granary/Storehouse), added live native `GetItemData` storage-type lookup (`coopnative v0.8.24`), filtered out non-stock items (`Handcart`, `Water`, `Debranching`, `smallLog`) that were filling Storehouses and causing persistent economy mismatches, and added missing Pantry food IDs (`Milk`, `Vegetables`, `Pastries`, `Lebkuchen`, etc.).\n- Fixed Villagers Getting Stuck Inside Storage Buildings (coopnative v0.8.24): Pruned stale/dead/duplicate/wrong-building unit reservations from `ASMBuildingMaster` (`+0xF80`/`+0xFF8`/`+0x1008`) inside `isBuildingCrowded` and automatically before every World Sync save (`perspective.lua`), widened villager obstacle push-out for Large Storehouses/Granaries (`1200-1400uu`), and added automatic local-villager storage-interior radial escape + deadlocked-task recovery (`unstick_local_villagers_tick`).\n- Fixed Garrison Building Crash (`AV reading 0x3B8` at `ASMUnit::garrisonBuilding + 0x4DB5D98`, coopnative v0.8.24): Added native `GarrisonGuardDetour` validating `ASMBuildingMaster*` before the vanilla function dereferences `[rdx+0x3B8]` ahead of its own null check."
 }
