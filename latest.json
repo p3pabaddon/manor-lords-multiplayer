@@ -1,15 +1,15 @@
 {
-    "version": "1.0.38",
-    "nativeVersion": "0.8.21",
-    "traceVersion": "v79_TreeFellingAndLivestockObstacleFix",
+    "version": "1.0.39",
+    "nativeVersion": "0.8.22",
+    "traceVersion": "v80_ClaimAndSaveLoadCrashFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-02T18:37:23Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.38.zip",
-    "patchSha256": "D28EE2A12E55E9EEB6F9666BE8954412FD4D259E8DFA0D24F8FF6616F7757ECD",
-    "patchBytes": 1251426,
+    "releasedAt": "2026-12-03T08:12:22Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.39.zip",
+    "patchSha256": "EA5C59162BFC5640847DB087F7B219A36AF63FC2ED9FFA2BA5EA40FF09F924CE",
+    "patchBytes": 1252056,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "CFE199E633C5DE80B6C762FA95613A494BFD742E286855CA108AAECA804CAC91",
-    "fullBytes": 51529320,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.38",
-    "notes": "- Client-Authoritative Tree Felling Sync (coopnative v0.8.21 + Lua): Hooked ARTSMultiEngineCPP::toppleTree so trees felled by Guests' Logging Camps & Woodcutters are immediately toppled on the Host and all other Guests (removing foliage, clearing obstacleMgr pathfinding obstacles, and spawning the matching fallen timber/firewood log). Fixes Clients' oxen/cows getting trapped inside reappearing trees after snaps and periodic World Sync reloads\n- Obstacle-Safe Unit Snapping & Stuck Livestock Auto-Recovery (coopnative v0.8.21 + Lua): Added ASMUnit::isObstructed obstacle deflection inside coop_snap_units so non-combat units are never snapped inside trees or buildings, plus automatic post-load obstacle scrubbing and continuous stuck-livestock recovery that gently frees any tasked ox/cow/horse/mule trapped against a tree and re-paths it cleanly\n- Instant Fallen-Log Resource Cache Refresh: Invalidated the Resource spatial index (5s guard) whenever remote tree felling spawns new fallen timber logs instead of waiting 10 minutes, eliminating thousands of stale res-ref misses on Clients and Host"
+    "fullSha256": "49CFD8376BF0D8142033E7A8E30EE40571D757A0486953A72AAC988CAE8EF4CA",
+    "fullBytes": 51530016,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.39",
+    "notes": "- Fixed Crossed Swords / Oppose Land Claim Instant Crash (coopnative v0.8.22): Guarded ARTSMultiEngineCPP::findBattlefieldRegion (+0x4C89EA5, AV reading 0xA50) against a null claimedByPawn pointer when clicking the crossed swords button to oppose a land claim, letting createChallenge cleanly fall back to the disputed region's location on both Host and Guests\n- Fixed Save-Load Crash Unbricking Affected Campaigns (coopnative v0.8.22): Guarded ASMBuildingMaster::isBuildingCrowded (+0x4D45BA3, AV reading 0x1B8) against reserved units carrying task type 22 (0x16) with a null/destroyed targetBuilding pointer, pruning invalid entries cleanly so saves affected by this bug load immediately without crashing"
 }
