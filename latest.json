@@ -1,15 +1,15 @@
 {
-    "version": "1.0.39",
+    "version": "1.0.40",
     "nativeVersion": "0.8.22",
-    "traceVersion": "v80_ClaimAndSaveLoadCrashFix",
+    "traceVersion": "v81_CastleTowerAndCombatAuto1xFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-03T08:12:22Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.39.zip",
-    "patchSha256": "EA5C59162BFC5640847DB087F7B219A36AF63FC2ED9FFA2BA5EA40FF09F924CE",
-    "patchBytes": 1252056,
+    "releasedAt": "2026-12-03T08:51:04Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.40.zip",
+    "patchSha256": "FE5A6202FF7D96B3D0CAAFABB4E70BA0075BAFB9A2BCA47D03BB674E6A86F82C",
+    "patchBytes": 1254346,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "49CFD8376BF0D8142033E7A8E30EE40571D757A0486953A72AAC988CAE8EF4CA",
-    "fullBytes": 51530016,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.39",
-    "notes": "- Fixed Crossed Swords / Oppose Land Claim Instant Crash (coopnative v0.8.22): Guarded ARTSMultiEngineCPP::findBattlefieldRegion (+0x4C89EA5, AV reading 0xA50) against a null claimedByPawn pointer when clicking the crossed swords button to oppose a land claim, letting createChallenge cleanly fall back to the disputed region's location on both Host and Guests\n- Fixed Save-Load Crash Unbricking Affected Campaigns (coopnative v0.8.22): Guarded ASMBuildingMaster::isBuildingCrowded (+0x4D45BA3, AV reading 0x1B8) against reserved units carrying task type 22 (0x16) with a null/destroyed targetBuilding pointer, pruning invalid entries cleanly so saves affected by this bug load immediately without crashing"
+    "fullSha256": "FD132D7684CE074D5B13440E44D5D94F4261C7C2DB9E5F0F66C8429026A10A50",
+    "fullBytes": 51532360,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.40",
+    "notes": "- Added Automatic 1x Speed During Combat (Enabled by Default): Whenever active military combat starts (melee clashes, damage hits, or military archer volleys — ignoring civilian hunting), the host automatically holds shared game speed at 1x for all players across every speed mode (including Anyone Controls / Free) so high-speed 4x-6x drift can no longer cause troops to teleport around. Pausing/resuming still works normally, and your previous speed automatically restores 10 seconds after combat ends.\n- Fixed Castle Towers & Structures Disappearing or Breaking: Reconciled castle tower/keep modules BEFORE walls during planner commits, applied tower scale (`SetActorScale3D`) on placement and manifest reconciliation, re-clipped castle walls whenever towers are placed/moved/upgraded/removed, preserved replacement actors during tower/keep upgrades, and prevented failed blueprint spawns from deleting existing built towers.\n- Fixed Stone Wall Platform Upgrades Being Clamped: Allowed `platformLevel` up to 2 on `wallType = 2` stone walls instead of clamping them back down to level 1."
 }
