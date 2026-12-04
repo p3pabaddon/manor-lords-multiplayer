@@ -1,15 +1,15 @@
 {
-    "version": "1.0.43",
-    "nativeVersion": "0.8.25",
-    "traceVersion": "v84_RetinueSyncTreeDispatchSquadHealAndRemapFix",
+    "version": "1.0.44",
+    "nativeVersion": "0.8.26",
+    "traceVersion": "v85_InitChallengeCrashAndSquadPollFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-04T08:34:35Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.43.zip",
-    "patchSha256": "0D72E865C2DCF38A461CF94B53D6877FCE83CF271C998B4AA0BFDD8ED86BEC6F",
-    "patchBytes": 1265479,
+    "releasedAt": "2026-12-04T12:44:42Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.44.zip",
+    "patchSha256": "B8D94B284022439CE73DF653D539E847BB3A860E30B885A2378376ACFA8F0D85",
+    "patchBytes": 1265779,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "73206191F20616E7F026067A4665B493E2192294C8E2A84B010C4D4326628875",
-    "fullBytes": 51543346,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.43",
-    "notes": "- Fixed Client Retinue Resetting From 12 Back to Default 5 After World Sync / Desync: `SMBuildingMaster::hireExtraRetinue` previously failed silently inside `canHireRetinue()` on Host whenever Client's treasury lagged behind (5s delta interval), Manor `ownerPawn` was stale, or the Retinue squad was stuck at `rallyingStatus == 2`. Added safe treasury-lag-proof replay (`apply_retinue_hire_safe`) with Manor ownership auto-repair and retries, plus monotonic `retinueHires` reconciliation in `delta.lua` (including `preResync` before World Sync) that preserves all hired Retinue without ever resurrecting combat casualties.\n- Fixed Defeated Militia & Retinue Squads Permanently Deadlocking (Unable to Rally or Delete, `coopnative v0.8.25`): Host now relays authoritative auto-disbands (`coop_host_auto_disband_poll` -> `hostAuto = true`) to Clients for symmetry with Client-side `isAuto` blocking, Client allows empty (`0`-unit) local regional squads to finish resetting, and new `coop_heal_stuck_squads` / `heal_stuck_regional_squads` automatically clears the vanilla `RemoveUnitFromSquad` (`0x144D7F7A8`) bug that left `rallyingStatus != 0` when `units == 0 && equippedRecruits > 0` (immediately refreshing `ArmyUI`).\n- Fixed Tree-Felling Sync Completely Dropped (`Unknown remote command: npc.tree` firing 1,400+ times per match since v1.0.38): Registered `npc.tree` in `DISPATCH.npc` (`hooks_commands.lua`) so remote players' felled trees actually clear on every PC instead of remaining invisible pathfinding obstacles.\n- Fixed Squad ID Remap Many-to-One Collisions & Slow Ghost-Squad Census Drains (`persistent_squad_mismatch` / `vfy_retry` loops): Enforced strict 1-to-1 bijection between remote and local squad IDs (`record_squad_remap` / `forget_squad_remap`, pruning dead remaps on spawn/disband) so two remote squads can never share one local squad, and raised the stale foreign/AI combat census cull cap (`FOREIGN_UNBOUND_CULL_CAP = 18`) while keeping strict protection for own-lord units."
+    "fullSha256": "576A4A1BCA9303A02A766A1E5CF86229197739A36085EACDE20552DFE60A8FE9",
+    "fullBytes": 51543672,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.44",
+    "notes": "- Fixed Host Crash Clicking Attack on an Allied/Peer Claimed Empty Region (coopnative v0.8.26): Added native InitChallengeGuardDetour on ARTSMultiEngineCPP::initChallenge (0x4CCC0A0) to guard null, invalid, or PendingKill defender/challenger/region pointers and missing HUD pointers before vanilla pushes a null defender FChallenge and crashes inside APawnCPP::playEventMessage / UObject::FindFunctionChecked (AV reading 0x10).\n- Fixed 1Hz Squad Polling Regression in hooks_commands.lua (attempt to call nil get_npc_mirror / log): Moved local function definitions above their callers (including poll_own_squads and diplomacy logging) so Host auto-disband relaying, stuck regional squad healing, and squad ownership audits run cleanly every tick without Lua errors."
 }
