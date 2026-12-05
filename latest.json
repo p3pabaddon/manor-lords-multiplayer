@@ -1,15 +1,15 @@
 {
-    "version": "1.0.45",
-    "nativeVersion": "0.8.27",
-    "traceVersion": "v86_SteamSdrBilateralResetAndPacedSaveSync",
+    "version": "1.0.46",
+    "nativeVersion": "0.8.28",
+    "traceVersion": "v87_FelledTreeAndLoggingCampSyncFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-05T21:51:46Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.45.zip",
-    "patchSha256": "7508CCFB2DC0A9E78D3CA2ACE292CA2CA11AF79FA3DB5C22E22FFA76B0CACE33",
-    "patchBytes": 1270088,
+    "releasedAt": "2026-12-05T22:56:08Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.46.zip",
+    "patchSha256": "B47A7497568C9C22F983A3C26E5F9937BAAEBD89B667C0EF356DFB45B39FF38F",
+    "patchBytes": 1293611,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "9659C4FE9B30984625147175080AC9491D6C2B8F45103436AB811B60B16305E1",
-    "fullBytes": 51547913,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.45",
-    "notes": "- Fixed Infinite Loading & 0-Byte World Save Transfer on Steam P2P Rejoin (coopnative v0.8.27): Host no longer blasts multi-megabyte coop_sync.sav files into an unconnected or stalled Steam SDR session. Added an SDR readiness gate with coordinated bilateral SDR resets (both Host and Client reset together instead of only Client resetting while Host stays in-game), accurate Lobby-Chat vs SDR liveness tracking, and paced chunk streaming with explicit noLobby FIFO ordering so SAVE_SYNC_COMPLETE can never race ahead of chunks.\n- Added Selective Missing-Chunk Save Recovery & Native SteamBridge Backpressure Retries: Partial save transfers are now kept in memory so retries only retransmit missing 64KB chunks instead of restarting from 0%, retry budget increased from 2 to 5 with fast 10s stall recovery, LATE_JOIN control packets now use Lobby Chat fallback, and coopnative v0.8.27 retries k_EResultLimitExceeded bursts while capping per-tick command drains so Steam callbacks never starve during large save transfers."
+    "fullSha256": "65A77F706322D0AE9A1366F883F334D263EB18F31C5D96DD8A0B93C8C8E8CAE8",
+    "fullBytes": 51553745,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.46",
+    "notes": "- Fixed Felled Trees Not Being Debranched/Transported & Corrupted Small Logs in Logging Camps (coopnative v0.8.28): Remote tree-felling replays (toppleTree) now preserve the exact resource type (debranching_target 237 vs Woodcutter smallLog 257), amount, and workplace building pointer instead of spawning Logging Camp trees as Woodcutter smallLogs on Host.\n- Added Authoritative Felled-Tree Reconciliation Before World Sync: Host now removes stale ghost felled trees already debranched or hauled away on the owner peer before saving coop_sync.sav so felled leafy trees no longer respawn across Client towns.\n- Added Automatic Save Healing for Affected Logging Camps & Ground Trees: On save load and before World Sync saves, coopnative v0.8.28 automatically scrubs corrupted smallLog/debranching placeholder items (e.g. 196 orange-arrows icon) out of non-Woodcutter building inventories and converts orphaned non-Woodcutter smallLog trees back into Logging Camp debranching targets so workers immediately resume debranching and Ox hauling."
 }
