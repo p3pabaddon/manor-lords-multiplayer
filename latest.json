@@ -1,15 +1,15 @@
 {
-    "version": "1.0.44",
-    "nativeVersion": "0.8.26",
-    "traceVersion": "v85_InitChallengeCrashAndSquadPollFix",
+    "version": "1.0.45",
+    "nativeVersion": "0.8.27",
+    "traceVersion": "v86_SteamSdrBilateralResetAndPacedSaveSync",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-04T12:44:42Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.44.zip",
-    "patchSha256": "B8D94B284022439CE73DF653D539E847BB3A860E30B885A2378376ACFA8F0D85",
-    "patchBytes": 1265779,
+    "releasedAt": "2026-12-05T21:51:46Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.45.zip",
+    "patchSha256": "7508CCFB2DC0A9E78D3CA2ACE292CA2CA11AF79FA3DB5C22E22FFA76B0CACE33",
+    "patchBytes": 1270088,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "576A4A1BCA9303A02A766A1E5CF86229197739A36085EACDE20552DFE60A8FE9",
-    "fullBytes": 51543672,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.44",
-    "notes": "- Fixed Host Crash Clicking Attack on an Allied/Peer Claimed Empty Region (coopnative v0.8.26): Added native InitChallengeGuardDetour on ARTSMultiEngineCPP::initChallenge (0x4CCC0A0) to guard null, invalid, or PendingKill defender/challenger/region pointers and missing HUD pointers before vanilla pushes a null defender FChallenge and crashes inside APawnCPP::playEventMessage / UObject::FindFunctionChecked (AV reading 0x10).\n- Fixed 1Hz Squad Polling Regression in hooks_commands.lua (attempt to call nil get_npc_mirror / log): Moved local function definitions above their callers (including poll_own_squads and diplomacy logging) so Host auto-disband relaying, stuck regional squad healing, and squad ownership audits run cleanly every tick without Lua errors."
+    "fullSha256": "9659C4FE9B30984625147175080AC9491D6C2B8F45103436AB811B60B16305E1",
+    "fullBytes": 51547913,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.45",
+    "notes": "- Fixed Infinite Loading & 0-Byte World Save Transfer on Steam P2P Rejoin (coopnative v0.8.27): Host no longer blasts multi-megabyte coop_sync.sav files into an unconnected or stalled Steam SDR session. Added an SDR readiness gate with coordinated bilateral SDR resets (both Host and Client reset together instead of only Client resetting while Host stays in-game), accurate Lobby-Chat vs SDR liveness tracking, and paced chunk streaming with explicit noLobby FIFO ordering so SAVE_SYNC_COMPLETE can never race ahead of chunks.\n- Added Selective Missing-Chunk Save Recovery & Native SteamBridge Backpressure Retries: Partial save transfers are now kept in memory so retries only retransmit missing 64KB chunks instead of restarting from 0%, retry budget increased from 2 to 5 with fast 10s stall recovery, LATE_JOIN control packets now use Lobby Chat fallback, and coopnative v0.8.27 retries k_EResultLimitExceeded bursts while capping per-tick command drains so Steam callbacks never starve during large save transfers."
 }
