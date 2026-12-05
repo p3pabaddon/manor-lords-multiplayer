@@ -1,15 +1,15 @@
 {
-    "version": "1.0.46",
-    "nativeVersion": "0.8.28",
-    "traceVersion": "v87_FelledTreeAndLoggingCampSyncFix",
+    "version": "1.0.47",
+    "nativeVersion": "0.8.29",
+    "traceVersion": "v88_BurgageOverflowAndMaxSpeedPathingFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-05T22:56:08Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.46.zip",
-    "patchSha256": "B47A7497568C9C22F983A3C26E5F9937BAAEBD89B667C0EF356DFB45B39FF38F",
-    "patchBytes": 1293611,
+    "releasedAt": "2026-12-05T23:13:13Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.47.zip",
+    "patchSha256": "56482800276A2F1CBD6AE7C5F53A99E22D37A3D8844DFB1726FFDA79A291E6B8",
+    "patchBytes": 1296878,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "65A77F706322D0AE9A1366F883F334D263EB18F31C5D96DD8A0B93C8C8E8CAE8",
-    "fullBytes": 51553745,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.46",
-    "notes": "- Fixed Felled Trees Not Being Debranched/Transported & Corrupted Small Logs in Logging Camps (coopnative v0.8.28): Remote tree-felling replays (toppleTree) now preserve the exact resource type (debranching_target 237 vs Woodcutter smallLog 257), amount, and workplace building pointer instead of spawning Logging Camp trees as Woodcutter smallLogs on Host.\n- Added Authoritative Felled-Tree Reconciliation Before World Sync: Host now removes stale ghost felled trees already debranched or hauled away on the owner peer before saving coop_sync.sav so felled leafy trees no longer respawn across Client towns.\n- Added Automatic Save Healing for Affected Logging Camps & Ground Trees: On save load and before World Sync saves, coopnative v0.8.28 automatically scrubs corrupted smallLog/debranching placeholder items (e.g. 196 orange-arrows icon) out of non-Woodcutter building inventories and converts orphaned non-Woodcutter smallLog trees back into Logging Camp debranching targets so workers immediately resume debranching and Ox hauling."
+    "fullSha256": "9F1C3D8F97B354783F86534CD715DBC3C8BE1398A7C6FB35738AC2DFCF174958",
+    "fullBytes": 51557012,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.47",
+    "notes": "- Fixed Burgage Plot Storage Overflow (e.g. 96/37 Firewood in Houses): Residential Burgage Plots are now strictly excluded from regional economy, caravan, and fallback stock credits, and Storehouses/Granaries always take priority over non-storage workshops so bulk Firewood/Food/Tools are never stuffed into houses.\n- Automatic Save Healing for Overflowed Burgage Plots: On save load and before World Sync saves, any Burgage Plot already overflowed past its storage cap automatically relocates the excess stock cleanly into the region Storehouse/Granary (leaving 4 Fuel so houses stay refueled and conserving 100% of total regional stock).\n- Fixed Max-Speed (6x) Worker Freezes & Pathing Glitches (coopnative v0.8.29): Fixed a native unstick bug that zeroed Path.Num directly and caused the engine to skip re-pathing, stopped the unstick ticker from interrupting actively working villagers after 6s at 4x/6x speed, added civilian idle-clear sync so remote workers do not freeze on completed tasks, and scaled task scanning and pacing thresholds cleanly for 6x speed."
 }
