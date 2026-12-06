@@ -1,15 +1,15 @@
 {
-    "version": "1.0.48",
-    "nativeVersion": "0.8.30",
-    "traceVersion": "v89_SpatialTileVisibilityCrashFix",
+    "version": "1.0.49",
+    "nativeVersion": "0.8.31",
+    "traceVersion": "v90_ReservedUnitsTaskClearCrashFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-06T01:02:22Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.48.zip",
-    "patchSha256": "062D81CCEEA651FF91020584CE172B8767681EF73421564E28D387F8234D199A",
-    "patchBytes": 1299865,
+    "releasedAt": "2026-12-06T01:34:00Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.49.zip",
+    "patchSha256": "F0EE2899E3049FFE2FC907CCF0A1C6213703E1F8587155995B5A1DEB2309A1DD",
+    "patchBytes": 1307228,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "054F258787CBEDEC3F7F750F68A5A9A3E37AF6EB8B4F7E17B5DCDC265190CC08",
-    "fullBytes": 51559999,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.48",
-    "notes": "- Fixed Random Client Crashes to Desktop at High Speed (coopnative v0.8.30): Fixed an engine multithreading race in spatial tile visibility updates where background unit/entity transform updates could reallocate spatial grid tiles while the main thread was updating camera visibility, causing sudden non-host crashes during active 4x/6x sessions.\n- Spatial Delegate & Tile Memory Sanitizer: Added pre-tick validation and repair for spatial grid tiles and visibility callback lists so stale or corrupted tile entries are safely skipped instead of crashing the client.\n- Extended Crash-Guard Telemetry: Added spatial guard counters to coop_status_json and sync_trace diagnostics."
+    "fullSha256": "719963BFC09CA2E4066B0AACBFAA2A8C2A20536F76909C84D56370283B902950",
+    "fullBytes": 51567362,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.49",
+    "notes": "- Fixed Client & Host Crash When Villagers Finish Tasks at High Speed (coopnative v0.8.31): Fixed a critical crash introduced when synced villagers finished hauling/building tasks and went idle, leaving empty task queues attached to Storehouse, Granary, or workplace reservation lists.\n- Building Storage & Reservation Crash Guards: Added pre-query memory sanitization across all five building incoming-stock, storage-capacity, and worker-inventory queries so stale or empty unit reservations are pruned cleanly instead of crashing to desktop.\n- Safer Host World Sync Window: Blocked incoming network mutations and background object scans while the Host is actively writing or reloading a synced save file."
 }
