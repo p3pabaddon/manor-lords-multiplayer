@@ -1,15 +1,15 @@
 {
-    "version": "1.0.49",
-    "nativeVersion": "0.8.31",
-    "traceVersion": "v90_ReservedUnitsTaskClearCrashFix",
+    "version": "1.0.50",
+    "nativeVersion": "0.8.32",
+    "traceVersion": "v91_ChurchPrayerAndBurgageRhiFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-06T01:34:00Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.49.zip",
-    "patchSha256": "F0EE2899E3049FFE2FC907CCF0A1C6213703E1F8587155995B5A1DEB2309A1DD",
-    "patchBytes": 1307228,
+    "releasedAt": "2026-12-06T09:57:48Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.50.zip",
+    "patchSha256": "787284D7703A847F499B3191C2F00A4BCE0D872A5DFDBB0169516C241CD1D873",
+    "patchBytes": 1311912,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "719963BFC09CA2E4066B0AACBFAA2A8C2A20536F76909C84D56370283B902950",
-    "fullBytes": 51567362,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.49",
-    "notes": "- Fixed Client & Host Crash When Villagers Finish Tasks at High Speed (coopnative v0.8.31): Fixed a critical crash introduced when synced villagers finished hauling/building tasks and went idle, leaving empty task queues attached to Storehouse, Granary, or workplace reservation lists.\n- Building Storage & Reservation Crash Guards: Added pre-query memory sanitization across all five building incoming-stock, storage-capacity, and worker-inventory queries so stale or empty unit reservations are pruned cleanly instead of crashing to desktop.\n- Safer Host World Sync Window: Blocked incoming network mutations and background object scans while the Host is actively writing or reloading a synced save file."
+    "fullSha256": "68E1DA36A0167E841D5D2F807E0280699A28986D1A0A7841B20CD38BEC51979E",
+    "fullBytes": 51572604,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.50",
+    "notes": "- Fixed Villagers Stuck Endlessly Praying at Church + Auto-Heal for Existing Saves (coopnative v0.8.32): Fixed villagers crowding around Wooden and Small Stone Church doorways for months in stalled prayer states instead of refuelling Burgage Plots. Existing saves with stuck Church congregations automatically recover within seconds of loading.\n- Fixed Host D3D12 RHI Crash on Colliding Burgage Plot Replay: Eliminated the 12x residential projection fault storm on negative plot-division offsets, cleared partial plot state on fault, and blocked degenerate or wildly diverged colliding Burgage Plot borders from spawning empty GPU vertex buffers."
 }
