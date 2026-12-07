@@ -1,15 +1,15 @@
 {
-    "version": "1.0.50",
+    "version": "1.0.51",
     "nativeVersion": "0.8.32",
-    "traceVersion": "v91_ChurchPrayerAndBurgageRhiFix",
+    "traceVersion": "v92_ResourceMultiplierStockpileDupeFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-06T09:57:48Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.50.zip",
-    "patchSha256": "787284D7703A847F499B3191C2F00A4BCE0D872A5DFDBB0169516C241CD1D873",
-    "patchBytes": 1311912,
+    "releasedAt": "2026-12-07T20:01:13Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.51.zip",
+    "patchSha256": "547202105B06113DC86C2599FFAAF070DEF6886A49C2039871C315AFA56B2956",
+    "patchBytes": 1315167,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "68E1DA36A0167E841D5D2F807E0280699A28986D1A0A7841B20CD38BEC51979E",
-    "fullBytes": 51572604,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.50",
-    "notes": "- Fixed Villagers Stuck Endlessly Praying at Church + Auto-Heal for Existing Saves (coopnative v0.8.32): Fixed villagers crowding around Wooden and Small Stone Church doorways for months in stalled prayer states instead of refuelling Burgage Plots. Existing saves with stuck Church congregations automatically recover within seconds of loading.\n- Fixed Host D3D12 RHI Crash on Colliding Burgage Plot Replay: Eliminated the 12x residential projection fault storm on negative plot-division offsets, cleared partial plot state on fault, and blocked degenerate or wildly diverged colliding Burgage Plot borders from spawning empty GPU vertex buffers."
+    "fullSha256": "C665D9BA28CDE3655C05D844B7C61DF012A21CD264B12251E35B26E3B6F4164B",
+    "fullBytes": 51575859,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.51",
+    "notes": "- Fixed Resource Multiplier Stockpile Replication Loop: Removed the catch-all 'wood' category fallback that caused Helmets, Weapons, Armor, Bread, Ale, Clothes, and other unrelated goods to be multiplied whenever the Wood Resource Multiplier was above 1x. Restricted harvest yield bonuses strictly to raw gatherable goods inside raw gathering camps with a region-wide net stock conservation check, preventing villager transfers between Trading Posts, Storehouses, Granaries, and Burgage Plots from duplicating stockpiles.\n- Fixed World Resync Deposit Compounding & Post-Reload Grace Guard: Periodic World Resync reloads now adopt already-scaled map deposit multipliers instead of re-multiplying forests and mineral pits (x3 -> x9 -> x27), and suppress harvest delta tracking during resync loads, caravan deliveries, and stock syncs. Leaving a session cleanly resets active multipliers back to 1x."
 }
