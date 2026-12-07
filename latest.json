@@ -1,15 +1,15 @@
 {
-    "version": "1.0.51",
+    "version": "1.0.52",
     "nativeVersion": "0.8.32",
-    "traceVersion": "v92_ResourceMultiplierStockpileDupeFix",
+    "traceVersion": "v93_HostStartConnectedPeerGate",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-07T20:01:13Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.51.zip",
-    "patchSha256": "547202105B06113DC86C2599FFAAF070DEF6886A49C2039871C315AFA56B2956",
-    "patchBytes": 1315167,
+    "releasedAt": "2026-12-07T20:24:51Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.52.zip",
+    "patchSha256": "424874082596CEF1683136D0CF70A2AA8B568F918DB012BBB75A09826D6EA660",
+    "patchBytes": 1316359,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "C665D9BA28CDE3655C05D844B7C61DF012A21CD264B12251E35B26E3B6F4164B",
-    "fullBytes": 51575859,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.51",
-    "notes": "- Fixed Resource Multiplier Stockpile Replication Loop: Removed the catch-all 'wood' category fallback that caused Helmets, Weapons, Armor, Bread, Ale, Clothes, and other unrelated goods to be multiplied whenever the Wood Resource Multiplier was above 1x. Restricted harvest yield bonuses strictly to raw gatherable goods inside raw gathering camps with a region-wide net stock conservation check, preventing villager transfers between Trading Posts, Storehouses, Granaries, and Burgage Plots from duplicating stockpiles.\n- Fixed World Resync Deposit Compounding & Post-Reload Grace Guard: Periodic World Resync reloads now adopt already-scaled map deposit multipliers instead of re-multiplying forests and mineral pits (x3 -> x9 -> x27), and suppress harvest delta tracking during resync loads, caravan deliveries, and stock syncs. Leaving a session cleanly resets active multipliers back to 1x."
+    "fullSha256": "38868617DB6AAD4A4E21248456901FAF16CA9CE046FA9A92A7B4AB512D9837E1",
+    "fullBytes": 51577051,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.52",
+    "notes": "- Added Host Lobby Start Gate Requiring All Players to Reach Connected State: The Host Start Game button and backend launch check now require every joining player to establish a real Steam P2P connection (status showing Connected instead of Joined) before starting the match, preventing early launches that left clients unable to receive the initial world sync.\n- Real-Time Joined -> Connected Lobby Status Badge: Replaced the fixed 20-second lobby timer with live Steam P2P readiness tracking and proactive lobby P2P probes so each player's status flips from Joined to Connected the moment their P2P link is ready."
 }
