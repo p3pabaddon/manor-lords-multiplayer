@@ -1,15 +1,15 @@
 {
-    "version": "1.0.53",
-    "nativeVersion": "0.8.33",
-    "traceVersion": "v94_VATickAndMeshPassGuards",
+    "version": "1.0.54",
+    "nativeVersion": "0.8.34",
+    "traceVersion": "v95_UnitTargetGuardAndDriftHeal",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-08T09:16:24Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.53.zip",
-    "patchSha256": "41570C65C9A16A6DC9F05D8964E06CE06A56192D8E60A25A2CE26B930B691BAF",
-    "patchBytes": 1318576,
+    "releasedAt": "2026-12-09T09:13:51Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.54.zip",
+    "patchSha256": "961281698B482CC54D53D220E8941FEB96ACC56F4928EB5A95256C80D08186BA",
+    "patchBytes": 1324192,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "144955298C298DCEA46D9E8B4D8BDC7CD0AB4A6E2CB4978614A36126038D3029",
-    "fullBytes": 51579268,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.53",
-    "notes": "- Fixed Crash 1 (GameThread Access Violation in UVAISMController::Tick at +0x489F6A8): Added native synchronization and sanitization hooks on UVAWorldSubsystem::Tick (0x48B1020) and UVAISMController::Tick (0x489F4C0) in coopnative v0.8.33. Both detours now acquire USpatialWorldSubsystem grid critical sections in canonical engine order (EntitiesCS -> TilesCS), verify every UVAISMController, UVAInstancedManager, UInstancedStaticMeshComponent, and FSpatialTile pointer against live grid tiles, and temporarily mask invalid AllocationFlags bits around Tick without mutating TMap hash buckets or triggering on-screen SpatialManager: No Tile! spam.\n- Fixed Crash 2 (RenderThread Worker Access Violation at +0x22E6340 & 38.65 GB Virtual Memory OOM on Manor Placement): Added a lock-free, zero-syscall guard on FMeshDrawCommandPassSetupTask::AnyThreadTask (0x25D7EC0) that validates every FStaticMeshBatch in TaskContext->DynamicMeshCommandBuildRequests (including Elements.Num bounds, SecondaryData probes, and the PrimitiveSceneInfo <-> FPrimitiveSceneProxy circular back-pointer invariant) and compacts corrupted/freed batches in lockstep with DynamicMeshCommandBuildFlags before parallel mesh copy.\n- Hardened Castle Planner Commit (bType == 50): ConvertBlueprintsDetour now verifies blueprints[0] is a valid ARoad before entering the bType == 50 path while preserving bare Manor (bType == 98) commits."
+    "fullSha256": "9C70C9F4059FEAB2FA09066A37EC59EE933961C6D90E7F4606C7D2659A27C35F",
+    "fullBytes": 51584884,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.54",
+    "notes": "- Fixed Client Crash on Destroyed Squad Camp Target: Added a native guard on unit target updates in coopnative v0.8.34 that validates the squad target actor and its RootComponent before dereferencing it, clearing stale target pointers in-place so destroyed or reused camp actors can no longer crash clients mid-match.\n- Fixed AI Building Drift & Unit Census Gap: AI point buildings (such as Churches and Granaries) are no longer blocked by client-side AI burgage plot origins during building sync, mixed-weapon mercenary and bandit squads now bind all soldiers cleanly via template-set matching, missing remote units automatically retry on subsequent censuses once spawned locally, and despawned unit addresses are scrubbed cleanly from binding caches.\n- Added Lobby Settings & Save Sidecar Persistence: Custom lobby rules (bandit camps, raids, auto-resync timer, speed cap, difficulty, and mode) are now saved into each co-op save's .coop.json sidecar and restored automatically when loading an existing save, and the host's last-used custom lobby settings are remembered for new games."
 }
