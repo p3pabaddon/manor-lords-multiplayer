@@ -1,15 +1,15 @@
 {
-    "version": "1.0.55",
+    "version": "1.0.56",
     "nativeVersion": "0.8.34",
-    "traceVersion": "v96_AlliedMutualDefenseAndItalian",
+    "traceVersion": "v97_StorageFilterConstructionTrimAndTraditionNotice",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-13T09:33:46Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.55.zip",
-    "patchSha256": "A8275AF353E329CBD101A060DDD31ECFFB70787D44A8A54FDE2EAE14686F6367",
-    "patchBytes": 1336692,
+    "releasedAt": "2026-12-13T13:06:01Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.56.zip",
+    "patchSha256": "B2B309F8C95AA22428D592CD9E443EC65932C8DB3978069742A2969DF7165B2E",
+    "patchBytes": 1340223,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "A27EBB83683BB88E720043D58E8203E242D3BBDD6224FEC9FA80F94F0AA9CD87",
-    "fullBytes": 51597384,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.55",
-    "notes": "- Added Allied Mutual Defense Against the Baron & AI Lords: Allied players now automatically stay at war with the Baron and AI rivals whenever an allied teammate is still fighting them, allowing allies to defend each other's territories back-to-back even after their own claim battle ends. Once all allied wars with that rival conclude (or an alliance ends), assisted allies cleanly return to peace.\n- Added Full Italian Language Support (Italiano): Added complete Italian localization across the Multiplayer Lobby, Overlay, Server Browser, Diplomacy, Caravan Trade, and in-game notifications (now supporting 9 languages with automatic detection).\n- Updated In-Game Overlay Localization: Added Italian and Czech localization support to the native Windows overlay."
+    "fullSha256": "1DB2E83BFFE438BE7419798F92385264BB913A8E591E3D183B62AE23999BDAA5",
+    "fullBytes": 51600915,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.56",
+    "notes": "- Fixed Filtered Storage Spillover After Resync: Filtered Granary/Storehouse goods (such as Wheat, Grain, and Animal Feed) no longer spill into unrelated gatherer huts, hunting camps, or workshops after resync. Reconciliation now prioritizes buildings that already hold those goods (such as Farmhouses) and keeps full-storage overflow strictly inside real storage buildings.\n- Fixed Over-Delivered Construction Sites (20/10) & Rain Protection Warnings: Construction site material sync now trims over-delivered excess back to the owner's actual delivered amount, ignores already-finished buildings, and clears leftover construction materials upon completion so newly finished buildings are no longer flagged as exposed to rain.\n- Added Host Tradition / Pause Menu Notifications: Clients now receive clear localized in-game notifications whenever the Host pauses to view the Tradition / Development Perks menu or Pause menu (and when the Host resumes), so Clients never mistake a Host menu pause for a crash or freeze."
 }
