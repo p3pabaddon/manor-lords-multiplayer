@@ -1,15 +1,15 @@
 {
-    "version": "1.0.54",
+    "version": "1.0.55",
     "nativeVersion": "0.8.34",
-    "traceVersion": "v95_UnitTargetGuardAndDriftHeal",
+    "traceVersion": "v96_AlliedMutualDefenseAndItalian",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-09T09:13:51Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.54.zip",
-    "patchSha256": "961281698B482CC54D53D220E8941FEB96ACC56F4928EB5A95256C80D08186BA",
-    "patchBytes": 1324192,
+    "releasedAt": "2026-12-13T09:33:46Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.55.zip",
+    "patchSha256": "A8275AF353E329CBD101A060DDD31ECFFB70787D44A8A54FDE2EAE14686F6367",
+    "patchBytes": 1336692,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "9C70C9F4059FEAB2FA09066A37EC59EE933961C6D90E7F4606C7D2659A27C35F",
-    "fullBytes": 51584884,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.54",
-    "notes": "- Fixed Client Crash on Destroyed Squad Camp Target: Added a native guard on unit target updates in coopnative v0.8.34 that validates the squad target actor and its RootComponent before dereferencing it, clearing stale target pointers in-place so destroyed or reused camp actors can no longer crash clients mid-match.\n- Fixed AI Building Drift & Unit Census Gap: AI point buildings (such as Churches and Granaries) are no longer blocked by client-side AI burgage plot origins during building sync, mixed-weapon mercenary and bandit squads now bind all soldiers cleanly via template-set matching, missing remote units automatically retry on subsequent censuses once spawned locally, and despawned unit addresses are scrubbed cleanly from binding caches.\n- Added Lobby Settings & Save Sidecar Persistence: Custom lobby rules (bandit camps, raids, auto-resync timer, speed cap, difficulty, and mode) are now saved into each co-op save's .coop.json sidecar and restored automatically when loading an existing save, and the host's last-used custom lobby settings are remembered for new games."
+    "fullSha256": "A27EBB83683BB88E720043D58E8203E242D3BBDD6224FEC9FA80F94F0AA9CD87",
+    "fullBytes": 51597384,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.55",
+    "notes": "- Added Allied Mutual Defense Against the Baron & AI Lords: Allied players now automatically stay at war with the Baron and AI rivals whenever an allied teammate is still fighting them, allowing allies to defend each other's territories back-to-back even after their own claim battle ends. Once all allied wars with that rival conclude (or an alliance ends), assisted allies cleanly return to peace.\n- Added Full Italian Language Support (Italiano): Added complete Italian localization across the Multiplayer Lobby, Overlay, Server Browser, Diplomacy, Caravan Trade, and in-game notifications (now supporting 9 languages with automatic detection).\n- Updated In-Game Overlay Localization: Added Italian and Czech localization support to the native Windows overlay."
 }
