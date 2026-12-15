@@ -1,15 +1,15 @@
 {
-    "version": "1.0.56",
+    "version": "1.0.57",
     "nativeVersion": "0.8.34",
-    "traceVersion": "v97_StorageFilterConstructionTrimAndTraditionNotice",
+    "traceVersion": "v98_SquadBijectionRetinueAndLinuxTrade",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-13T13:06:01Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.56.zip",
-    "patchSha256": "B2B309F8C95AA22428D592CD9E443EC65932C8DB3978069742A2969DF7165B2E",
-    "patchBytes": 1340223,
+    "releasedAt": "2026-12-15T10:32:14Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.57.zip",
+    "patchSha256": "C7FBAA1870CE500039B5DE30C8A20059FC71685D04ECBD857E18B26D27C7B477",
+    "patchBytes": 1359607,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "1DB2E83BFFE438BE7419798F92385264BB913A8E591E3D183B62AE23999BDAA5",
-    "fullBytes": 51600915,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.56",
-    "notes": "- Fixed Filtered Storage Spillover After Resync: Filtered Granary/Storehouse goods (such as Wheat, Grain, and Animal Feed) no longer spill into unrelated gatherer huts, hunting camps, or workshops after resync. Reconciliation now prioritizes buildings that already hold those goods (such as Farmhouses) and keeps full-storage overflow strictly inside real storage buildings.\n- Fixed Over-Delivered Construction Sites (20/10) & Rain Protection Warnings: Construction site material sync now trims over-delivered excess back to the owner's actual delivered amount, ignores already-finished buildings, and clears leftover construction materials upon completion so newly finished buildings are no longer flagged as exposed to rain.\n- Added Host Tradition / Pause Menu Notifications: Clients now receive clear localized in-game notifications whenever the Host pauses to view the Tradition / Development Perks menu or Pause menu (and when the Host resumes), so Clients never mistake a Host menu pause for a crash or freeze."
+    "fullSha256": "829B983D169A7191BF1ED2A4AF0DCEBCAC737CAC614BBED8B7752DE5E29C19BD",
+    "fullBytes": 51620299,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.57",
+    "notes": "- Fixed Client Retinue Resetting to 5 & Losing Upgraded Armour: Client Retinue upgrades now apply real armour stats and flush cleanly before every World Sync, and newly hired retainers stay intact after resyncs without reviving combat casualties.\n- Added In-Game Diplomacy & Caravan Trade to Web Portal (Linux / Steam Deck / Browser): Players without the Windows overlay can now manage Alliances, Peace, War, and send or recall Trade Caravans directly inside the browser portal (click Diplomacy & Trade or press F7 in-game), localized in all 9 languages.\n- Fixed Army Movement Flickering, Jumping & Walking Backwards: Squad position corrections now shift the entire unit together instead of splitting soldiers apart, and automatically realign conflicting headings so distant armies march smoothly.\n- Fixed Dropped or Misrouted Client Army Orders: Each remote player squad now keeps a strict 1-to-1 mapping so multiple mercenary or militia squads never collide with each other or with raider/baron squads.\n- Fixed Burned/Collapsed Building Cleanup & False Squad Checksum Desyncs: Destroyed buildings replaced by rubble or supply piles are now cleanly removed on remote PCs, and Host/Client squad checksums now use matching formats to stop unnecessary resyncs."
 }
