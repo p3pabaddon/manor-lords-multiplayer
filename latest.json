@@ -1,15 +1,15 @@
 {
-    "version": "1.0.57",
+    "version": "1.0.58",
     "nativeVersion": "0.8.34",
-    "traceVersion": "v98_SquadBijectionRetinueAndLinuxTrade",
+    "traceVersion": "v99_StorageCapRetinueDoorBridgeAndDiploSave",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-15T10:32:14Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.57.zip",
-    "patchSha256": "C7FBAA1870CE500039B5DE30C8A20059FC71685D04ECBD857E18B26D27C7B477",
-    "patchBytes": 1359607,
+    "releasedAt": "2026-12-20T19:12:22Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.58.zip",
+    "patchSha256": "3C4C213DA6577FF539507E40B08C2AA8B39C753BF133954FC584BC132DBDD561",
+    "patchBytes": 1376031,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "829B983D169A7191BF1ED2A4AF0DCEBCAC737CAC614BBED8B7752DE5E29C19BD",
-    "fullBytes": 51620299,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.57",
-    "notes": "- Fixed Client Retinue Resetting to 5 & Losing Upgraded Armour: Client Retinue upgrades now apply real armour stats and flush cleanly before every World Sync, and newly hired retainers stay intact after resyncs without reviving combat casualties.\n- Added In-Game Diplomacy & Caravan Trade to Web Portal (Linux / Steam Deck / Browser): Players without the Windows overlay can now manage Alliances, Peace, War, and send or recall Trade Caravans directly inside the browser portal (click Diplomacy & Trade or press F7 in-game), localized in all 9 languages.\n- Fixed Army Movement Flickering, Jumping & Walking Backwards: Squad position corrections now shift the entire unit together instead of splitting soldiers apart, and automatically realign conflicting headings so distant armies march smoothly.\n- Fixed Dropped or Misrouted Client Army Orders: Each remote player squad now keeps a strict 1-to-1 mapping so multiple mercenary or militia squads never collide with each other or with raider/baron squads.\n- Fixed Burned/Collapsed Building Cleanup & False Squad Checksum Desyncs: Destroyed buildings replaced by rubble or supply piles are now cleanly removed on remote PCs, and Host/Client squad checksums now use matching formats to stop unnecessary resyncs."
+    "fullSha256": "BBCA08E3F4C1FAC4A803A4090FE0F94EE94B6BA2A274DB45B0AEC83F6EB24A7D",
+    "fullBytes": 51636723,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.58",
+    "notes": "- Fixed Workshop Overstuffing & F5 Stripping House Needs: Resyncs no longer dump excess goods past 50-cap workshops (Weaver, Malthouse, Bloomery) or put early-game fish into Woodcutter Lodges, and F5 now preserves household food/fuel supplies while automatically healing already-overstuffed workshops.\n- Fixed Client Retinue Stuck in Manor Doorway & Hired Men Vanishing After Resync: Removed the task-clearing conflict that kept Retainers running in and out of the Manor door, fixed Manor recognition and peacetime reconciliation so hired Retinue soldiers survive every resync without reviving combat casualties.\n- Fixed Client Army Combat Unresponsiveness & Squad Mismatch Ping-Pong: Incremental squad spawns now stay locked to their own squad instead of remapping across unrelated squads mid-battle.\n- Fixed Bridges Collapsing Into Rivers: Remote bridge roads now preserve their elevated bridge height and skip destructive mesh rebuilds so bridges stay intact across syncs for both players.\n- Saved Lobby Alliances & Diplomacy: Diplomacy relations are now saved with your co-op campaign and automatically restored whenever you reload the lobby.\n- Construction-Site Auto-Unstick + Manual Unstick Villagers Button: Villagers trapped around construction sites now auto-free and return home, plus a new Unstick Villagers (Send Home) button is available in Settings and the F7 Diplomacy & Trade menu.\n- Added Swedish Language Support (Svenska): Full Swedish localization across the lobby portal, F7 panel, and in-game notifications (10 languages total)."
 }
