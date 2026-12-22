@@ -1,15 +1,15 @@
 {
-    "version": "1.0.59",
+    "version": "1.0.60",
     "nativeVersion": "0.8.34",
-    "traceVersion": "v100_SaveCacheRetinueGarrisonAiCrashAndStorage",
+    "traceVersion": "v101_WorkerFamilyBoundsLoadCrashFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-22T10:09:15Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.59.zip",
-    "patchSha256": "E929922DCFBE1BFDDA8D41C321A4DDE509E52F6281A3B3367DEA0D174D3E18D5",
-    "patchBytes": 1366262,
+    "releasedAt": "2026-12-22T15:52:33Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.60.zip",
+    "patchSha256": "310524C5F5CE7A80FD2803AA0CEE9706D2674B1111BEC35D7B9ACB1F0E20AF62",
+    "patchBytes": 1368451,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "65F293D2AAC8233D4A04AA9F830FEAC1CEB2C38024F9D79D113AF1C9A881B471",
-    "fullBytes": 50079419,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.59",
-    "notes": "- Fixed Stale Save Reload (SaveFileWriteCache Purge): Purges Manor Lords' in-memory SaveFileWriteCache before loading synced or existing co-op saves so clients and hosts never reload an outdated RAM copy of coop_sync.sav instead of the fresh save from disk.\n- Fixed Client Retinue Stuck in Manor Doorway: Unsticks actively rallied Retinue soldiers trapped in Garrison/Ungarrison tasks by coopnative's ClearDetour on Client while never touching disbanded resting retainers.\n- Fixed Host Vanilla AI Militia Crash (0x0D48): Periodically repairs nil-home AI Militia recruits on Host so vanilla Manor Lords' AI armor tick no longer crashes when an AI burgage plot is demolished or razed.\n- Fixed Random Goods Dumping Into Churches, Manors & Construction Sites: Blocks Churches, Manors/Keeps, Bridges, Market Stalls, and unbuilt construction sites from receiving regional stock sync goods (such as Mortar filling Church storage).\n- Fixed Private Lobby Connection & Steam Invite Overlay: Fixed Steam P2P private lobby join handshake timeout (hostSteamId fallback + alternating Lobby-Chat/SDR retries), longer wrong-password kick delay so error messages arrive cleanly, and Steam Invite Friends overlay support on the in-process bridge.\n- Easier Unstick Villagers Access + Pure-Node Log Exporter: Added a prominent Unstick Villagers (Send Home) button directly to the active F10 Lobby header bar (in addition to Settings and F7), plus the F4 web Steward controls and zero-PowerShell log exporter."
+    "fullSha256": "4B088D1EDAB1AFDFA037B451835908E96908ED9EDDC0DE5E0808084B9D9502E4",
+    "fullBytes": 50081608,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.60",
+    "notes": "- Fixed Host & Client Save-Load Crash (+0x4C96784 / 0xFFFFFFFFFFFFFFF8): Vanilla LoadSavedGameData indexes region->workerFamilies[savedUnit.workerFamilyID] without a bounds check, crashing whenever any saved unit has an out-of-bounds workerFamilyID for its region. Added automatic pre-load save sanitization (heals already-corrupted existing saves AND coop_sync.sav before OpenLevel runs), pre-save live-world unit family sanitization before requestSaveFile, and region-repair bounds guards in npc_mirror.lua.\n- Includes all v1.0.59 fixes: SaveFileWriteCache purge, Client Retinue Manor doorway Garrison/Ungarrison unstick, Host AI Militia 0x0D48 null-home crash guard, Church/Manor/unbuilt construction site storage filter, Private Lobby handshake & Steam Invite overlay fix, and active F10 Lobby Unstick Villagers button."
 }
