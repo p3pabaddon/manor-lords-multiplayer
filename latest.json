@@ -1,15 +1,15 @@
 {
-    "version": "1.0.58",
+    "version": "1.0.59",
     "nativeVersion": "0.8.34",
-    "traceVersion": "v99_StorageCapRetinueDoorBridgeAndDiploSave",
+    "traceVersion": "v100_SaveCacheRetinueGarrisonAiCrashAndStorage",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-20T19:12:22Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.58.zip",
-    "patchSha256": "3C4C213DA6577FF539507E40B08C2AA8B39C753BF133954FC584BC132DBDD561",
-    "patchBytes": 1376031,
+    "releasedAt": "2026-12-22T10:09:15Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.59.zip",
+    "patchSha256": "E929922DCFBE1BFDDA8D41C321A4DDE509E52F6281A3B3367DEA0D174D3E18D5",
+    "patchBytes": 1366262,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "BBCA08E3F4C1FAC4A803A4090FE0F94EE94B6BA2A274DB45B0AEC83F6EB24A7D",
-    "fullBytes": 51636723,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.58",
-    "notes": "- Fixed Workshop Overstuffing & F5 Stripping House Needs: Resyncs no longer dump excess goods past 50-cap workshops (Weaver, Malthouse, Bloomery) or put early-game fish into Woodcutter Lodges, and F5 now preserves household food/fuel supplies while automatically healing already-overstuffed workshops.\n- Fixed Client Retinue Stuck in Manor Doorway & Hired Men Vanishing After Resync: Removed the task-clearing conflict that kept Retainers running in and out of the Manor door, fixed Manor recognition and peacetime reconciliation so hired Retinue soldiers survive every resync without reviving combat casualties.\n- Fixed Client Army Combat Unresponsiveness & Squad Mismatch Ping-Pong: Incremental squad spawns now stay locked to their own squad instead of remapping across unrelated squads mid-battle.\n- Fixed Bridges Collapsing Into Rivers: Remote bridge roads now preserve their elevated bridge height and skip destructive mesh rebuilds so bridges stay intact across syncs for both players.\n- Saved Lobby Alliances & Diplomacy: Diplomacy relations are now saved with your co-op campaign and automatically restored whenever you reload the lobby.\n- Construction-Site Auto-Unstick + Manual Unstick Villagers Button: Villagers trapped around construction sites now auto-free and return home, plus a new Unstick Villagers (Send Home) button is available in Settings and the F7 Diplomacy & Trade menu.\n- Added Swedish Language Support (Svenska): Full Swedish localization across the lobby portal, F7 panel, and in-game notifications (10 languages total)."
+    "fullSha256": "65F293D2AAC8233D4A04AA9F830FEAC1CEB2C38024F9D79D113AF1C9A881B471",
+    "fullBytes": 50079419,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.59",
+    "notes": "- Fixed Stale Save Reload (SaveFileWriteCache Purge): Purges Manor Lords' in-memory SaveFileWriteCache before loading synced or existing co-op saves so clients and hosts never reload an outdated RAM copy of coop_sync.sav instead of the fresh save from disk.\n- Fixed Client Retinue Stuck in Manor Doorway: Unsticks actively rallied Retinue soldiers trapped in Garrison/Ungarrison tasks by coopnative's ClearDetour on Client while never touching disbanded resting retainers.\n- Fixed Host Vanilla AI Militia Crash (0x0D48): Periodically repairs nil-home AI Militia recruits on Host so vanilla Manor Lords' AI armor tick no longer crashes when an AI burgage plot is demolished or razed.\n- Fixed Random Goods Dumping Into Churches, Manors & Construction Sites: Blocks Churches, Manors/Keeps, Bridges, Market Stalls, and unbuilt construction sites from receiving regional stock sync goods (such as Mortar filling Church storage).\n- Fixed Private Lobby Connection & Steam Invite Overlay: Fixed Steam P2P private lobby join handshake timeout (hostSteamId fallback + alternating Lobby-Chat/SDR retries), longer wrong-password kick delay so error messages arrive cleanly, and Steam Invite Friends overlay support on the in-process bridge.\n- Easier Unstick Villagers Access + Pure-Node Log Exporter: Added a prominent Unstick Villagers (Send Home) button directly to the active F10 Lobby header bar (in addition to Settings and F7), plus the F4 web Steward controls and zero-PowerShell log exporter."
 }
