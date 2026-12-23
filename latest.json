@@ -1,15 +1,15 @@
 {
-    "version": "1.0.61",
+    "version": "1.0.62",
     "nativeVersion": "0.8.34",
-    "traceVersion": "v102_DeadUnitWorkerFamilyLoadCrashFix",
+    "traceVersion": "v103_FishPondMultSessionResetAndPopupTimeout",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-22T16:18:46Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.61.zip",
-    "patchSha256": "2A7EE01DDFC18D9EC2960553417C804763A5B3268323A2DFD85DA56AFA534692",
-    "patchBytes": 1369458,
+    "releasedAt": "2026-12-23T09:43:27Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.62.zip",
+    "patchSha256": "41336D304584A33B4CC84F7B891033A8BC46010F202FCC8972F964AD3C862CCA",
+    "patchBytes": 1370782,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "E2FD63AD14F2BB84D2DE2CCD4230D3513273F6C6E756AC0C4EFD1F9A8192D37F",
-    "fullBytes": 50082615,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.61",
-    "notes": "- Fixed Host & Client Save-Load Crash (+0x4C96784) Caused by Dead Units in Foreign Regions: Binary analysis showed vanilla LoadSavedGameData (+0x4C961D0) skips setRegion(migratedToPos) for dead units/corpses while still indexing unit->Region->workerFamilies[savedUnit.workerFamilyID] (+0x4C96749) without checking !dead or array bounds. v1.0.61 now clears workerFamilyID on dead units and out-of-bounds/unhomed units both in live memory before requestSaveFile (using real reflected UProperties dead/hp/home/currentRegion) AND inside existing saves / coop_sync.sav right after save and before OpenLevel, with readback verification and persistent daemon.log diagnostics.\n- Includes all v1.0.59-v1.0.60 fixes."
+    "fullSha256": "837E24DB005CD91E48F0EC7E467D798B849ED44FA5F715CDA52386DFAB751A48",
+    "fullBytes": 50083939,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.62",
+    "notes": "- Fixed Rich Fish Pond Scaling & F4 Multiplier Session Leak: Launching a new or existing campaign now cleanly resets F4 Steward toggles and resource multipliers so previous-session multipliers (such as Foraging x2) never leak into another save. Added direct ENodeType (Fish/Berries/Deer/Minerals) + 'pond' classification, location-based region fallback for water/pond clumps, and per-coordinate post-resync baseline tracking so unscaled Rich Fish Ponds are never skipped or halved on revert.\n- Fixed Early 'Multiplayer Portal Did Not Respond' False Popup: Raised the background daemon startup wait timer from 4s to 10s (prevents false popups during Windows Defender cold scans on node.exe) and updated the popup guidance for both Nexus/Vortex and GitHub users.\n- Cleaned Up Compressed Save Pre-Load Log Spam: Skips redundant uncompressed LoadGameFromSlot probes on compressed Manor Lords saves while keeping SaveFileWriteCache purge and live-world pre-save workerFamilyID sanitization active."
 }
