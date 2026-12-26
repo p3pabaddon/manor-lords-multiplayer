@@ -1,15 +1,15 @@
 {
-    "version": "1.0.65",
+    "version": "1.0.66",
     "nativeVersion": "0.8.34",
-    "traceVersion": "v106_TradeTargetAndCombatSyncFix",
+    "traceVersion": "v107_RaidFireWeatherPerfFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-26T17:00:47Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.65.zip",
-    "patchSha256": "FD061E94ED18952C2E724515C4763BB6ED9764F6D4D413931628FE5EB881D3FD",
-    "patchBytes": 1374551,
+    "releasedAt": "2026-12-26T21:02:48Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.66.zip",
+    "patchSha256": "9E2B7176D98974FA7CC19A49F34011955E64C35D21AF1D8B4A78A8E55974F6C6",
+    "patchBytes": 1377607,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "039AC7D4A7F107436FBFF339303B9A2DEC6DC3997DE62253A7B15FB7A7F26FA5",
-    "fullBytes": 50087708,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.65",
-    "notes": "- Client Trading Post Import Fix (targetInventory Sync): Fixed a bug where economy delta sync queried ARegion::GetTargetInventory(goodID), which natively returns live regional stock whenever a good's target is unset (-1). Every 5 seconds this triggered region:changeTargetInventory on remote regions (aborting active Trading Post import/export tasks) and pinned unset targets to 0 on Host, preventing non-host Clients from importing goods after resyncs. Economy sync now reads raw region.targetInventory directly (syncing only explicit targets >= 0 and resetting cleared targets back to -1).\n- Combat Sync, Routing & Host Auto-Disband Fixes:\n  * Cached live squad owner/identity metadata on Host before disband clears FSquad so Host auto-disband relays valid pre-disband owners/UIDs instead of owner=-1.\n  * Fixed Client skipping Host auto-disbands for wiped AI/Baron/Bandit squads (which previously left dead-on-host soldiers fighting on Client until late combat reconciliation) and enforced owner matching so stale squad remaps can never disband the wrong live squad.\n  * Fixed enemy/routing squads staying stuck in melee on Client when Host disengaged or routed them (now clears stuck melee tasks on host rout and failed non-attack order retries).\n  * Fixed Client combat checksum and active-melee timeout using native C++ HP/action reads instead of Lua reflection fallback (which previously always read hp=100 / act=0 and caused persistent combat mismatch streaks)."
+    "fullSha256": "76BAB6FD279D558EC691BCCB0F84BEEEDF6A43D8199962FDCAA1318DBA7F7BA6",
+    "fullBytes": 50090764,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.66",
+    "notes": "- Fixed 4x Raider Raid Multiplication in 3P-6P Lobbies: When the shared bandit raid countdown finished, every player's quest sent a spawnRequest at the exact same second alongside the Host's own native raid (spawning up to 16 squads / ~288 raiders at once on 1 town in 4-player games). Added a 90s global raid dedup cooldown and a 3s client-request deferral window so Host's periodic raid cleanly supersedes duplicate client quest triggers while solo personal-quest raids still work.\n- Fixed Rebuilt Houses Catching Fire Again: Host fire sync previously reported buildings with residual fireAmt > 0.01 even after a fire ended or collapsed, and did not extinguish stale fire state on Host when a Client clicked Rebuild (upgrade 16), causing Host world.state to re-ignite freshly rebuilt houses in an infinite loop. Fire sync now broadcasts only actively burning constructed non-rubble buildings, ignores residual fireAmt, clears stale fires on Rebuild, and grants a 60s reignite grace window for rebuilt buildings. Also fixed world.StartFire reading Data.bType properly.\n- Major 4-Player & Large Battle Performance Optimization: Eliminated heavy GameThread Lua bottlenecks (previously up to 45% CPU during large 4-player raids):\n  * Military moveSelected now scans cached squad_members/combat_units instead of 600+ civilians on every order.\n  * Combined NPC census reconciliation into a single pass, eliminating duplicate 600-unit reflection scans.\n  * Amortized Host squad metadata caching, cached portable_squad_ref & ClosestEnemyUnit lookups, capped forced refresh_units spam to 1/sec, and added adaptive combat tick scaling for large battles (>120 / >220 soldiers).\n  * Scaled sync checksum cadence in 3P/4P+ lobbies and deduplicated simultaneous Host world/combat surgical pulls (3s window).\n- Fixed Weather Visual Snapping on Clients: Weather sync now updates target weather parameters tightly while allowing UE TemporalComponent to smoothly interpolate current rain/snow/cloud/fog visuals (only snapping on large >0.35 drift), and ensures snow emitters stay active alongside rain emitters on Clients.\n- UI: Updated the F10 unstick button label to 'Unstick Villagers & Oxen (Send Home)' so players know it also rescues stuck oxen, horses, and mules."
 }
