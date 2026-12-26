@@ -1,15 +1,15 @@
 {
-    "version": "1.0.64",
+    "version": "1.0.65",
     "nativeVersion": "0.8.34",
-    "traceVersion": "v105_SteamSdrResetLoopAndLobbyKeepaliveFix",
+    "traceVersion": "v106_TradeTargetAndCombatSyncFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-24T19:42:35Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.64.zip",
-    "patchSha256": "506A30C02F47D07832CD5AE153495CAFA7717F247E0F68D148D78F48388F66D8",
-    "patchBytes": 1372746,
+    "releasedAt": "2026-12-26T17:00:47Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.65.zip",
+    "patchSha256": "FD061E94ED18952C2E724515C4763BB6ED9764F6D4D413931628FE5EB881D3FD",
+    "patchBytes": 1374551,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "4B639D3DA4836BBD17485B4C1CC26F752A4B282BE11294F04E664FF4E1C54613",
-    "fullBytes": 50085903,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.64",
-    "notes": "- Steam P2P Disconnect / Solo-Mode Split Fix (High-Ping SDR Reset Loop): Fixed a race condition where resetting Steam SDR sent probes after 150ms before the remote player received the reset signal, causing their CloseSessionWithUser to tear down the fresh connection and emit a session_failed(4) echo loop. Delayed post-reset probes to 900ms (+1700ms follow-up) and ignored stale or echo session_failed callbacks when SDR is already live or within 8s of a bilateral reset.\n- Steam Lobby Chat Rate-Limit & Mid-Game Timeout Hardening: Cleared peer.sessionFailedAt when live SDR frames or PONGs arrive so Host no longer spams Steam Lobby Chat keepalives every 2s, throttled in-game Lobby Chat keepalives to 6s, relaxed the in-game SDR watchdog (18s silence / 25s cooldown) so Valve SDR relay failover can finish naturally, and extended mid-game silence timeouts to 60s (55s unresponsive check) while both players remain live in the Steam Lobby."
+    "fullSha256": "039AC7D4A7F107436FBFF339303B9A2DEC6DC3997DE62253A7B15FB7A7F26FA5",
+    "fullBytes": 50087708,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.65",
+    "notes": "- Client Trading Post Import Fix (targetInventory Sync): Fixed a bug where economy delta sync queried ARegion::GetTargetInventory(goodID), which natively returns live regional stock whenever a good's target is unset (-1). Every 5 seconds this triggered region:changeTargetInventory on remote regions (aborting active Trading Post import/export tasks) and pinned unset targets to 0 on Host, preventing non-host Clients from importing goods after resyncs. Economy sync now reads raw region.targetInventory directly (syncing only explicit targets >= 0 and resetting cleared targets back to -1).\n- Combat Sync, Routing & Host Auto-Disband Fixes:\n  * Cached live squad owner/identity metadata on Host before disband clears FSquad so Host auto-disband relays valid pre-disband owners/UIDs instead of owner=-1.\n  * Fixed Client skipping Host auto-disbands for wiped AI/Baron/Bandit squads (which previously left dead-on-host soldiers fighting on Client until late combat reconciliation) and enforced owner matching so stale squad remaps can never disband the wrong live squad.\n  * Fixed enemy/routing squads staying stuck in melee on Client when Host disengaged or routed them (now clears stuck melee tasks on host rout and failed non-attack order retries).\n  * Fixed Client combat checksum and active-melee timeout using native C++ HP/action reads instead of Lua reflection fallback (which previously always read hp=100 / act=0 and caused persistent combat mismatch streaks)."
 }
