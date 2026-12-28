@@ -1,15 +1,15 @@
 {
-    "version": "1.0.67",
+    "version": "1.0.68",
     "nativeVersion": "0.8.34",
-    "traceVersion": "v108_ResourceMultiplierHalvingFix",
+    "traceVersion": "v109_StorageBuildingIdsFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-27T20:04:59Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.67.zip",
-    "patchSha256": "C4C92BFE510044164A9599266B219148636E5FBA68C008D6F74A6D9A2D80613B",
-    "patchBytes": 1377868,
+    "releasedAt": "2026-12-28T16:00:24Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.68.zip",
+    "patchSha256": "D9F9469F34629135EC6EDCC4809495E8E6E604357600637EB65A28C4766EC29C",
+    "patchBytes": 1379238,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "D4B90F3DE28572B1DF4355832D672B57A8E22D801EFFB049AF8E087A47F0D2A9",
-    "fullBytes": 50091025,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.67",
-    "notes": "- Fixed Resource Multiplier Halving Untouched Deposits in Other Provinces: Fixed a bug in cheats.lua where setting a resource multiplier (e.g. Foraging 2x) updated a global fallback multiplier table during live play (and double-resets during World Resync wiped the exact coordinate list while keeping the fallback). Toggling 'Apply to All Regions' ON/OFF or reverting back to 1x then treated unscaled Fish, Berry, Mushroom, and mineral deposits in other players' provinces as if they were 2x and divided them in half.\n- Exact Per-Coordinate Multiplier Tracking: Resource scaling now tracks only exact coordinates that were actually multiplied, preserves that tracking across double resets during World Resync, cleanly reverts mineral pits (DepositDecals) when toggling 'Apply to All Regions' off, and can never reduce untouched deposits below their original base value."
+    "fullSha256": "4EAD2AE8F9FBF77914D0C675E1999A4ACDABCD32CC4BE6619A56C4233388462E",
+    "fullBytes": 50092395,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.68",
+    "notes": "- Fixed Client Resources Being Dumped Into Wrong Buildings After Every Sync (SDK EBuildingType Fix): Discovered and fixed a critical building ID swap in economy sync (delta.lua) where Small Granary (80) and Large Granary (68) had been blacklisted as Churches while Hitching Post (30) and Stable (97) were listed as Granaries, and real Churches (34, 77, 120) were not blacklisted. On every F5/periodic resync, Host ignored Client Granaries and dumped all food/goods into Farmhouses, Clay Furnaces, Sawmills, Woodcutter's Lodges, Windmills, and Churches.\n- Strict Real-Storage Classification & Timber Routing: Economy sync and Caravan deliveries now strictly identify real bulk storage by verified SDK building IDs (Granary 80/68, Storehouse 72/99) so high-capacity workshops (Clay Furnace cap 250, Farmhouse cap 1200) can never masquerade as Storehouses/Granaries. Timber logs (STORAGE_LARGE) now strictly route to Logging Camps (4), Sawpits (18), and Starting Supplies (88) instead of Farmhouses or Windmills.\n- Auto-Heal Overstuffed Workshops on Existing Saves: Expanded pre-resync workshop overflow healing to also drain overstuffed mid/large workshops (e.g. Clay Furnace 404/250) cleanly back into Storehouses/Granaries while conserving 100% of regional stock.\n- Fixed Matching EBuildingType IDs Across All Modules: Corrected the same swapped Granary/Church/HitchingPost/Stable/LoggingCamp/Mine/Sawpit/Farmhouse IDs in villager/oxen unstick & church prayer recovery (npc_mirror.lua), raw-gatherer multipliers (cheats.lua), building upgrade linking (bld_sync.lua), and building checksums (sync_checksum.lua)."
 }
