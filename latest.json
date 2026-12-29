@@ -1,15 +1,15 @@
 {
-    "version": "1.0.68",
+    "version": "1.0.69",
     "nativeVersion": "0.8.34",
-    "traceVersion": "v109_StorageBuildingIdsFix",
+    "traceVersion": "v110_BaronClaimContestDiploAndMercFix",
     "minBaseVersion": "1.0.8",
-    "releasedAt": "2026-12-28T16:00:24Z",
-    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.68.zip",
-    "patchSha256": "D9F9469F34629135EC6EDCC4809495E8E6E604357600637EB65A28C4766EC29C",
-    "patchBytes": 1379238,
+    "releasedAt": "2026-12-29T12:23:42Z",
+    "patchUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Coop_Patch_v1.0.69.zip",
+    "patchSha256": "EBE84F77C43586C1DC5213A78C503A6B3D3B0DA00161E3D54827868932B6FC71",
+    "patchBytes": 1384475,
     "fullUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/raw/main/ManorLords_Multiplayer_Mod.zip",
-    "fullSha256": "4EAD2AE8F9FBF77914D0C675E1999A4ACDABCD32CC4BE6619A56C4233388462E",
-    "fullBytes": 50092395,
-    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.68",
-    "notes": "- Fixed Client Resources Being Dumped Into Wrong Buildings After Every Sync (SDK EBuildingType Fix): Discovered and fixed a critical building ID swap in economy sync (delta.lua) where Small Granary (80) and Large Granary (68) had been blacklisted as Churches while Hitching Post (30) and Stable (97) were listed as Granaries, and real Churches (34, 77, 120) were not blacklisted. On every F5/periodic resync, Host ignored Client Granaries and dumped all food/goods into Farmhouses, Clay Furnaces, Sawmills, Woodcutter's Lodges, Windmills, and Churches.\n- Strict Real-Storage Classification & Timber Routing: Economy sync and Caravan deliveries now strictly identify real bulk storage by verified SDK building IDs (Granary 80/68, Storehouse 72/99) so high-capacity workshops (Clay Furnace cap 250, Farmhouse cap 1200) can never masquerade as Storehouses/Granaries. Timber logs (STORAGE_LARGE) now strictly route to Logging Camps (4), Sawpits (18), and Starting Supplies (88) instead of Farmhouses or Windmills.\n- Auto-Heal Overstuffed Workshops on Existing Saves: Expanded pre-resync workshop overflow healing to also drain overstuffed mid/large workshops (e.g. Clay Furnace 404/250) cleanly back into Storehouses/Granaries while conserving 100% of regional stock.\n- Fixed Matching EBuildingType IDs Across All Modules: Corrected the same swapped Granary/Church/HitchingPost/Stable/LoggingCamp/Mine/Sawpit/Farmhouse IDs in villager/oxen unstick & church prayer recovery (npc_mirror.lua), raw-gatherer multipliers (cheats.lua), building upgrade linking (bld_sync.lua), and building checksums (sync_checksum.lua)."
+    "fullSha256": "0D4A1C851BB1CA81F55A8CFCD447E5BE7992D611D0990FF622CB43CACFBEE00B",
+    "fullBytes": 50097632,
+    "releaseUrl": "https://github.com/p3pabaddon/manor-lords-multiplayer/releases/tag/v1.0.69",
+    "notes": "- Fixed Baron Claim Defense / Contest Desync for Clients: When a Client clicked to contest/fight against a Baron claim on their region, initChallenge ran only locally on that Client while the Host stayed at 0 Baron squads and kept ticking the claim timer until the Client lost their settlement. Client-initiated regional challenges now forward a challengeRequest to the Host, which authoritatively runs initChallenge, blocks the underlying Baron claim timer, spawns Baron forces on Host, and relays challengeInit to all other players (with self-healing in world.state).\n- Fixed PawnCPP:refuteClaim on Baron / AI Claims: Claim lookup (decode_arg) now searches all lords' .claims arrays (including Baron/AI, not just the defending player) and captures refutations invoked on claimant pawns so King's Favour and claim refutations sync reliably to Host.\n- Host-Authoritative AI / Baron Claims Sync: Host now broadcasts active AI/Baron claims (region, DaysLeft, blocked status) in world.state and clears phantom client-only Baron claims, preventing different friends from seeing conflicting Baron claims before a resync.\n- Fixed Duplicate Diplomacy Accept Messages: Removed redundant lobby_notice SSE broadcasts on alliance acceptance, neutral declarations, and join/leave notices, disabled double-clicks on Accept/Decline banners with toast deduplication, and prevented duplicate native declarePeace banners when moving from Neutral to Ally.\n- Fixed Mercenary Squad Remap Theft: Protected npc_mirror's authoritative 1-to-1 squad_remap bindings (e.g. freshly hired mercenaries) so stale move orders for unrelated remote squads can no longer steal newly hired mercenary squads or drop subsequent orders."
 }
